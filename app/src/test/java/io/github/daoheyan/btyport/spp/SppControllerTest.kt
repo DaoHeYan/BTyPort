@@ -388,7 +388,10 @@ class SppControllerTest {
     @After fun cleanup() {
         sockets.forEach { it.allowInput.countDown(); it.allowClose.countDown() }
         SppController.setStatusListener(null)
-        SppController.disconnect()
+        val closed = CountDownLatch(1)
+        SppController.disconnectWithResult { closed.countDown() }
+        assertTrue("Timed out waiting for SPP cleanup", closed.await(5, TimeUnit.SECONDS))
+        awaitNotificationsQuiescent()
     }
 
     @Test fun disconnectWaitsForSocketStillBeingCreatedAndItsSlowClose() {
@@ -1168,6 +1171,28 @@ class SppControllerTest {
     private fun socket() = BluetoothSocket().also { sockets.add(it) }
     private fun awaitConnected() = assertTrue(connectedEvents.tryAcquire(5, TimeUnit.SECONDS))
     private fun await(latch: CountDownLatch) = assertTrue("Timed out waiting for I/O boundary", latch.await(5, TimeUnit.SECONDS))
+
+    private fun awaitNotificationsQuiescent() {
+        val queue = SppController::class.java.getDeclaredField("pendingNotifications").run {
+            isAccessible = true
+            get(SppController) as java.util.ArrayDeque<*>
+        }
+        val draining = SppController::class.java.getDeclaredField("notificationDraining").run {
+            isAccessible = true
+            get(SppController) as java.util.concurrent.atomic.AtomicBoolean
+        }
+        val lock = SppController::class.java.getDeclaredField("connectLock").run {
+            isAccessible = true
+            checkNotNull(get(SppController))
+        }
+        val deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5)
+        while (true) {
+            val idle = !draining.get() && synchronized(lock) { queue.isEmpty() } && !draining.get()
+            if (idle) return
+            if (System.nanoTime() >= deadline) fail("Timed out waiting for SPP notifications to drain")
+            Thread.sleep(1)
+        }
+    }
 
     private fun connectionJob(): Job = job("connectionJob")
     private fun job(name: String): Job {
