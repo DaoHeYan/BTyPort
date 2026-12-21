@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">Cài đặt</string>
+    <string name="cd_mode_switch">Chuyển chế độ bàn phím / điều khiển</string>
+    <string name="cd_key_input_switch">Chuyển bộ gõ trên máy tính (Win+Space)</string>
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_tv_power">Nguồn</string>
+    <string name="cd_tv_home">Trang chủ</string>
+    <string name="cd_tv_back">Quay lại</string>
+    <string name="cd_tv_play_pause">Phát / Tạm dừng</string>
+    <string name="cd_tv_volume_up">Tăng âm lượng</string>
+    <string name="cd_tv_volume_down">Giảm âm lượng</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Lưu</string>
+    <string name="action_delete">Xóa</string>
+    <string name="action_cancel">Hủy</string>
+    <string name="action_close">Đóng</string>
+    <string name="action_exit">Thoát</string>
+    <string name="action_retry">Thử lại</string>
+    <string name="action_go_settings">Đi tới cài đặt</string>
+    <string name="action_go_bt_settings">Đi tới cài đặt Bluetooth</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">Chưa kết nối</string>
+    <string name="status_connecting">Đang kết nối</string>
+    <string name="status_switching">Đang chuyển</string>
+    <string name="status_bt_permission_missing">⚠️ Thiếu quyền Bluetooth</string>
+    <string name="touchpad_hint_keyboard">Di chuyển 1 ngón | cuộn 2 ngón | cuộn mép phải | chạm / chạm đúp</string>
+    <string name="touchpad_hint_remote">Bàn di chuột điều khiển | chạm để xác nhận</string>
+    <string name="toast_bt_permission_required">Cần quyền Bluetooth để dùng tính năng này</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">Thiết bị đã ghép nối (chạm để kết nối)</string>
+    <string name="title_available_devices">Thiết bị khả dụng (chạm để ghép nối)</string>
+    <string name="action_scan_devices">Tìm thiết bị mới</string>
+    <string name="action_add_manage_device">➕ Thêm/quản lý thiết bị</string>
+    <string name="device_list_long_press_hint">Nhấn giữ để đổi tên hoặc xóa</string>
+    <string name="device_name_hint">Tên thiết bị</string>
+    <string name="device_unknown">Thiết bị không xác định</string>
+    <string name="dlg_device_enable_spp">Bật SPP (kênh Helper)</string>
+    <string name="dlg_device_enable_spp_desc">Hỗ trợ nhập văn bản trực tiếp và bàn di chuột mượt hơn. Hãy tắt với thiết bị thuần HID (như TV Box).</string>
+    <string name="dlg_device_enable_ptp">Bật bàn di chuột chính xác (PTP)</string>
+    <string name="dlg_device_enable_ptp_desc">Chỉ dành cho Linux (cần bật SPP). Thay thế chuột; cần ghép nối lại sau khi đổi.</string>
+    <string name="status_scanning">Đang tìm…</string>
+    <string name="status_pairing">Đang ghép nối…</string>
+    <string name="status_pairing_pin">Đang ghép nối: xác nhận mã PIN trong thông báo hệ thống…</string>
+    <string name="toast_bt_not_supported">Thiết bị này không hỗ trợ Bluetooth</string>
+    <string name="toast_bt_permission_missing">Thiếu quyền Bluetooth, bật trong Cài đặt</string>
+    <string name="toast_no_paired_devices">Không có thiết bị đã ghép nối để kết nối</string>
+    <string name="toast_pairing_in_progress">Đang ghép nối, vui lòng đợi…</string>
+    <string name="toast_pairing_with">Đang ghép nối: %1$s…</string>
+    <string name="toast_cannot_start_pairing">Không thể bắt đầu ghép nối, hãy thử lại</string>
+    <string name="toast_pairing_failed_reason">Ghép nối thất bại: %1$s</string>
+    <string name="toast_register_events_failed">Đăng ký sự kiện Bluetooth thất bại: %1$s</string>
+    <string name="toast_enable_bluetooth_first">Hãy bật Bluetooth trước</string>
+    <string name="toast_scan_permission_missing">Thiếu quyền quét</string>
+    <string name="toast_no_new_devices">Không tìm thấy thiết bị mới</string>
+    <string name="toast_pairing_success">Đã ghép nối: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">Ghép nối thất bại hoặc bị hủy, hãy thử lại</string>
+    <string name="toast_scan_failed">Không thể bắt đầu quét Bluetooth. Kiểm tra Bluetooth và quyền rồi thử lại.</string>
+    <string name="select_device_prompt">📱 Chọn thiết bị đã ghép nối…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">SPP đã bị tắt cho thiết bị này, hãy bật trong cài đặt thiết bị</string>
+    <string name="toast_connect_device_first">Hãy kết nối thiết bị Bluetooth trước</string>
+    <string name="status_spp_connected">Đã kết nối SPP (sẵn sàng nhập văn bản)</string>
+    <string name="spp_switch_connecting">SPP đang kết nối; đang dùng %1$s. Chạm để hủy.</string>
+    <string name="spp_switch_label_connecting">SPP\nKết nối</string>
+    <string name="spp_switch_label_retrying">SPP\nThử lại</string>
+    <string name="spp_switch_retrying">SPP đang kết nối lại; đang dùng %1$s. Chạm để hủy.</string>
+    <string name="spp_switch_failed">SPP không khả dụng; đang dùng %1$s. Chạm để thử lại.</string>
+    <string name="spp_switch_incompatible">Phiên bản bộ nhận SPP không tương thích; đang dùng %1$s. Cập nhật Helper trên máy tính rồi chạm để thử lại.</string>
+    <string name="toast_spp_incompatible_peer">Phiên bản Helper không tương thích. Hãy cập nhật Helper trên máy tính.</string>
+    <string name="status_spp_disconnected">Đã ngắt SPP</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">Cần quyền thiết bị ở gần</string>
+    <string name="dlg_nearby_perm_msg">Ứng dụng này cần quyền \"Thiết bị ở gần / Bluetooth\" để hoạt động.\nHãy bật thủ công trong cài đặt hệ thống.</string>
+    <string name="dlg_no_bt_perm_msg">Không có quyền Bluetooth, ứng dụng không thể kết nối và điều khiển thiết bị. Hãy cấp quyền.</string>
+    <string name="dlg_edit_delete_title">Sửa hoặc xóa thiết bị</string>
+    <string name="toast_ptp_changed">Đã thay đổi cài đặt PTP. Hãy kết nối lại thiết bị này, đồng thời gỡ và ghép nối lại trên PC để có hiệu lực.</string>
+    <string name="dlg_exit_title">Thoát BTyPort?</string>
+    <string name="dlg_exit_msg">Ngắt kết nối Bluetooth và đóng BTyPort?</string>
+    <string name="dlg_conn_error_title">Sự cố kết nối</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">đang kết nối</string>
+    <string name="state_disconnecting">đang ngắt kết nối</string>
+    <string name="msg_bt_stuck">Bluetooth bị kẹt ở trạng thái %1$s quá lâu. Hãy tắt rồi bật lại Bluetooth của điện thoại, sau đó kết nối lại.</string>
+    <string name="msg_bt_no_response">Dịch vụ Bluetooth không phản hồi. Hãy tắt rồi bật lại Bluetooth trong cài đặt hệ thống, sau đó kết nối lại.</string>
+    <string name="msg_ptp_reconnect_stopped">Kết nối PTP liên tục thất bại nên đã tạm dừng tự động kết nối lại. Hãy tắt PTP, xóa ghép nối cũ trên cả hai thiết bị rồi ghép nối lại.</string>
+    <string name="toast_dirty_restart">Phiên trước không kết thúc bình thường. Nếu không thể kết nối, hãy tắt rồi bật lại Bluetooth trong cài đặt hệ thống.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">Kết nối Bluetooth</string>
+    <string name="notif_connected">Đã kết nối: %1$s</string>
+    <string name="notif_waiting">Đang chờ kết nối…</string>
+    <string name="notif_connection_error">⚠️ Sự cố kết nối, hãy mở ứng dụng để kiểm tra</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Cài đặt</string>
+    <string name="settings_version_format">Phiên bản: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">Chế độ nhập</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">Dành cho Linux + IBus. Gửi qua `Ctrl+Shift+U` + mã hex + Enter. Không cần thiết lập thêm trên PC, nhưng chỉ hoạt động trong các ô do IBus xử lý.</string>
+    <string name="inputmode_title_unicode_dec">Unicode thập phân (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">Hoạt động trong các điều khiển Rich Edit như Word / Outlook / Project. Gửi trực tiếp `Alt + mã thập phân` và có thể nhập emoji (vd. 🎉). Không hỗ trợ trong điều khiển Edit thông thường hay ô nhập của trình duyệt.</string>
+    <string name="settings_input_mode_hint_configured">Đánh dấu các chế độ bạn hay dùng. Chạm tên chế độ trên màn hình chính để chuyển qua lại giữa các chế độ đã đánh dấu.</string>
+    <string name="settings_input_mode_hint_default">\"%1$s\" được bật mặc định theo ngôn ngữ điện thoại.</string>
+    <string name="settings_input_mode_footer">SPP (qua Helper) được bật/tắt ở đầu màn hình chính, không chọn ở đây.</string>
+    <string name="settings_section_connection">Kết nối</string>
+    <string name="settings_keep_connection">Giữ kết nối trong nền</string>
+    <string name="settings_keep_connection_hint">Không tự ngắt khi không hoạt động trong nền. Thoát hoặc vuốt ứng dụng khỏi danh sách gần đây vẫn ngắt kết nối; chế độ tiết kiệm pin của hệ thống có thể làm gián đoạn kết nối.</string>
+    <string name="settings_section_language">Ngôn ngữ (Language)</string>
+    <string name="settings_language_hint">Chọn ngôn ngữ hiển thị của ứng dụng. Có hiệu lực ngay.</string>
+    <string name="settings_language_system">Theo hệ thống</string>
+    <string name="settings_section_about">Giới thiệu</string>
+    <string name="settings_sponsor_action">Ủng hộ (Ko-fi)</string>
+    <string name="toast_no_browser">Không tìm thấy trình duyệt để mở %1$s</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">Phím hướng</string>
+    <string name="joystick_pointer">Con trỏ</string>
+    <string name="joystick_pointer_unavailable">Chỉ phím hướng</string>
+    <string name="joystick_pointer_requires_mouse">Chế độ con trỏ cần kết nối chuột HID hoặc SPP. Hãy dùng bàn di chuột ở chế độ PTP gốc.</string>
+    <string name="keyboard_toggle_help">Mở bàn phím; nhấn giữ để xóa lịch sử nhập trên điện thoại</string>
+    <string name="toast_input_history_reset">Đã xóa lịch sử nhập trên điện thoại. Tiếp tục từ vị trí con trỏ hiện tại trên máy tính.</string>
+    <string name="toast_text_delivery_failed">Không thể xác nhận văn bản đã được gửi. Đã dừng gửi phần văn bản còn lại và phím Enter. Hãy kiểm tra văn bản trên máy tính trước khi tiếp tục.</string>
+    <string name="warning_text_blocked_pre_injection">Cửa sổ này đã từ chối nhập văn bản (ví dụ: cửa sổ quyền quản trị). Chưa có ký tự nào được nhập; hãy quay lại cửa sổ thường để tiếp tục.</string>
+    <string name="settings_battery_opt_action">Cho phép dùng pin không hạn chế</string>
+    <string name="settings_battery_opt_exempted">Đã miễn tối ưu hóa pin</string>
+    <string name="settings_battery_opt_dlg_msg">Để tránh chế độ tiết kiệm pin làm ngắt kết nối Bluetooth trong nền, bạn có muốn miễn tối ưu hóa pin cho BTyPort không?</string>
+    <string name="warning_text_unsupported_encoding">Chế độ nhập hiện tại (%1$s) không hỗ trợ một số ký tự trong văn bản này. Chưa gửi nội dung nào; hãy đổi chế độ hoặc bật SPP.</string>
+    <string name="warning_continue_typing">Nhập tiếp</string>
+    <string name="warning_dismiss">Đóng</string>
+    <string name="toast_reopen_keyboard_to_resume">Đã tạm dừng nhập văn bản. Chạm vào nút bàn phím để tiếp tục.</string>
+</resources>

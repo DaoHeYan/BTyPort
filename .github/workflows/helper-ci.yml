@@ -1,0 +1,91 @@
+name: Windows Helper CI
+
+on:
+  pull_request:
+    paths:
+      - "Helper/**"
+      - "Helper.Tests/**"
+      - "protocol/fixtures/**"
+      - "protocol/src/**"
+      - ".github/workflows/helper-ci.yml"
+  push:
+    branches:
+      - main
+      - master
+      - "feat/**"
+      - "fix/**"
+      - "codex/**"
+      - "claude/**"
+      - "DaoHe/**"
+    paths:
+      - "Helper/**"
+      - "Helper.Tests/**"
+      - "protocol/fixtures/**"
+      - "protocol/src/**"
+      - ".github/workflows/helper-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: helper-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Build and publish Windows Helper
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore Helper dependencies
+        run: dotnet restore Helper/BTyPortHelper.csproj
+
+      - name: Build Debug
+        run: dotnet build Helper/BTyPortHelper.csproj -c Debug --no-restore
+
+      - name: Build Release
+        run: dotnet build Helper/BTyPortHelper.csproj -c Release --no-restore
+
+      - name: Install packaging compiler
+        run: choco install innosetup --version=6.7.1 --yes --no-progress
+
+      - name: Test and create installer and portable ZIP
+        shell: pwsh
+        run: ./Helper/build-package.ps1
+
+      - name: Upload Helper artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: btyport-helper-win-x64
+          if-no-files-found: error
+          retention-days: 7
+          path: Helper/dist/**
+
+      - name: Verify installer preflight refusal
+        shell: pwsh
+        run: ./Helper/installer/Test-Package.Preflight.Tests.ps1
+
+      - name: Verify install, upgrade and uninstall
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem Helper/dist/*-setup.exe | Select-Object -First 1
+          ./Helper/installer/Test-Package.ps1 -InstallerPath $setup.FullName
+
+      - name: Upload installer verification logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: btyport-helper-installer-logs
+          if-no-files-found: ignore
+          retention-days: 7
+          path: Helper/obj/installer-smoke-*/*.log

@@ -1,0 +1,23 @@
+# name	input_frames	windows_text_hex	windows_replies	windows_outcome	linux_text_hex	linux_replies	linux_outcome
+idle	hello,ping	-	welcome,pong	open	-	welcome,pong	open
+v1_text_rejected	hello,text_unicode,ping	-	welcome	reject	-	welcome	reject
+staged_unicode	hello,begin,chunk_first,chunk_last,commit,ping	E4B8ADF09F9982E696870A5A	welcome,result_success,pong	open	E4B8ADF09F9982E696870A5A	welcome,result_success,pong	open
+no_commit	hello,begin,chunk_first,chunk_last,ping	-	welcome,pong	open	-	welcome,pong	open
+zero_length	hello,begin_zero,ping	-	welcome	reject	-	welcome	reject
+oversize_total	hello,begin_oversize,ping	-	welcome	reject	-	welcome	reject
+short_begin	hello,begin_short,ping	-	welcome	reject	-	welcome	reject
+chunk_without_begin	hello,chunk_first,ping	-	welcome	reject	-	welcome	reject
+commit_without_begin	hello,commit,ping	-	welcome	reject	-	welcome	reject
+nested_begin	hello,begin,begin,ping	-	welcome	reject	-	welcome	reject
+wrong_chunk_id	hello,begin,chunk_wrong_id,ping	-	welcome	reject	-	welcome	reject
+wrong_offset	hello,begin,chunk_wrong_offset,ping	-	welcome	reject	-	welcome	reject
+empty_chunk	hello,begin,chunk_empty,ping	-	welcome	reject	-	welcome	reject
+oversize_chunk	hello,begin,chunk_oversize,ping	-	welcome	reject	-	welcome	reject
+duplicate_chunk	hello,begin,chunk_first,chunk_first,ping	-	welcome	reject	-	welcome	reject
+incomplete_commit	hello,begin,chunk_first,commit,ping	-	welcome	reject	-	welcome	reject
+wrong_commit_id	hello,begin,chunk_first,chunk_last,commit_wrong_id,ping	-	welcome	reject	-	welcome	reject
+wrong_hash	hello,begin_bad_hash,chunk_first,chunk_last,commit,ping	-	welcome	reject	-	welcome	reject
+v1_inside_staged	hello,begin,text_unicode,ping	-	welcome	reject	-	welcome	reject
+staged_bad_utf8	hello,begin_invalid_utf8,chunk_invalid_utf8,commit,ping	-	welcome	reject	-	welcome	reject
+duplicate_commit	hello,begin,chunk_first,chunk_last,commit,commit,ping	E4B8ADF09F9982E696870A5A	welcome,result_success	reject	E4B8ADF09F9982E696870A5A	welcome,result_success	reject
+staged_tab	hello,begin_tab,chunk_tab,commit,ping	-	welcome,result_failure,pong	open	410942	welcome,result_success,pong	open

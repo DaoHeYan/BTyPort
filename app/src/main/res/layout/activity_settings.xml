@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/bg_app">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:background="@drawable/bg_top_bar"
+        android:elevation="3dp"
+        android:gravity="center_vertical">
+
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@drawable/ic_back_remote"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/cd_back"
+            app:tint="@color/ui_text_secondary"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="@string/title_settings"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/ui_text_primary"/>
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- 進階輸入模式 -->
+            <TextView
+                style="@style/SettingsSection"
+                android:text="@string/settings_section_input_mode"/>
+
+            <LinearLayout style="@style/SettingsCard">
+
+                <TextView
+                    android:id="@+id/textInputModeHint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:textSize="12sp"
+                    android:textColor="@color/ui_text_tertiary"
+                    tools:text="@string/settings_input_mode_hint_configured"/>
+
+                <LinearLayout
+                    android:id="@+id/inputModeContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/settings_input_mode_footer"
+                    android:textSize="11sp"
+                    android:textColor="@color/ui_text_tertiary"/>
+            </LinearLayout>
+
+            <TextView
+                style="@style/SettingsSection"
+                android:text="@string/settings_section_connection"/>
+
+            <LinearLayout style="@style/SettingsCard">
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/switchKeepConnection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_keep_connection"
+                    android:textColor="@color/ui_text_primary"/>
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/settings_keep_connection_hint"
+                    android:textSize="12sp"
+                    android:textColor="@color/ui_text_tertiary"/>
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBatteryOptimization"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/settings_battery_opt_action"/>
+            </LinearLayout>
+
+            <!-- 語言 -->
+            <TextView
+                style="@style/SettingsSection"
+                android:text="@string/settings_section_language"/>
+
+            <LinearLayout style="@style/SettingsCard">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/settings_language_hint"
+                    android:textSize="12sp"
+                    android:textColor="@color/ui_text_tertiary"/>
+
+                <Spinner
+                    android:id="@+id/spinnerLanguage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <!-- 關於 -->
+            <TextView
+                style="@style/SettingsSection"
+                android:text="@string/settings_section_about"/>
+
+            <LinearLayout style="@style/SettingsCard">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/app_name"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/ui_text_primary"/>
+
+                <TextView
+                    android:id="@+id/textVersion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_version_format"
+                    android:textSize="13sp"
+                    android:textColor="@color/ui_text_secondary"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/settings_copyright"
+                    android:textSize="12sp"
+                    android:textColor="@color/ui_text_tertiary"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnGithub"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:text="@string/settings_github_label"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSponsor"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/settings_sponsor_action"/>
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

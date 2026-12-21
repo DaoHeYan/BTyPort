@@ -1,0 +1,8 @@
+*
+!linux/
+!linux/btyport-fcitx/
+!linux/btyport-fcitx/**
+!protocol/
+!protocol/fixtures/
+!protocol/fixtures/**
+linux/btyport-fcitx/build*/

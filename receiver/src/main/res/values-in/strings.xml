@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Keyboard Penerima BTyPort</string>
+    <string name="setup_title">Penerima Android BTyPort</string>
+    <string name="setup_description">Menerima teks Unicode SPP dari perangkat tersanding dalam daftar izin dan memasukkannya ke kolom input Android yang aktif.</string>
+    <string name="section_language">Bahasa (Language)</string>
+    <string name="language_system">Ikuti sistem</string>
+
+    <string name="section_permission">1. Izin perangkat di sekitar</string>
+    <string name="permission_granted">Izin koneksi Bluetooth diberikan</string>
+    <string name="permission_missing">Izin koneksi Bluetooth belum diberikan</string>
+    <string name="action_grant_permission">Berikan izin perangkat di sekitar</string>
+    <string name="action_open_app_settings">Buka pengaturan izin aplikasi</string>
+    <string name="notification_permission_granted">Notifikasi status penerima diizinkan</string>
+    <string name="notification_permission_optional">Izin notifikasi bersifat opsional; aktifkan untuk melihat status dan menghentikan penerimaan dari panel notifikasi</string>
+    <string name="action_grant_notification_permission">Izinkan notifikasi status</string>
+
+    <string name="section_paired_device">2. Daftar izin input jarak jauh</string>
+    <string name="paired_device_policy">Hanya perangkat tersanding dalam daftar izin yang dapat mengirim teks; menghapus centang akan mencabut akses input.</string>
+    <string name="paired_device_permission_required">Berikan izin perangkat di sekitar untuk memeriksa perangkat tersanding</string>
+    <string name="paired_device_count">Saat ini %1$d perangkat tersanding diizinkan mengirim teks</string>
+    <string name="action_open_bluetooth_settings">Buka pengaturan Bluetooth</string>
+
+    <string name="section_receiver">3. Layanan penerima SPP</string>
+    <string name="receiver_stopped">Belum mendengarkan; sandingkan perangkat dan pilih Keyboard Penerima BTyPort</string>
+    <string name="receiver_paused">Penerimaan dihentikan; ketuk \"Mulai menerima\" untuk melanjutkan</string>
+    <string name="action_start_receiver">Mulai menerima</string>
+    <string name="receiver_starting">Memulai layanan penerima…</string>
+    <string name="receiver_needs_permission">Izin perangkat di sekitar diperlukan</string>
+    <string name="receiver_needs_bluetooth">Bluetooth belum diaktifkan</string>
+    <string name="receiver_needs_paired_device">Sandingkan perangkat di pengaturan Bluetooth sistem terlebih dahulu</string>
+    <string name="receiver_needs_input_method">Tetapkan Keyboard Penerima BTyPort sebagai keyboard saat ini</string>
+    <string name="receiver_listening">Menunggu koneksi SPP</string>
+    <string name="receiver_handshaking">Melakukan jabat tangan dengan %1$s…</string>
+    <string name="receiver_connected">Terhubung: %1$s</string>
+    <string name="receiver_error">Layanan penerima sementara tidak tersedia; mencoba lagi</string>
+    <string name="receiver_unavailable">Perangkat ini tidak mendukung Bluetooth</string>
+    <string name="connected_device_none">Perangkat terhubung: Tidak ada</string>
+    <string name="connected_device_handshaking">Perangkat terhubung: %1$s (jabat tangan)</string>
+    <string name="connected_device_connected">Perangkat terhubung: %1$s</string>
+    <string name="peer_trusted_device">Perangkat Bluetooth tepercaya</string>
+
+    <string name="section_ime">4. Pengaturan keyboard penerima</string>
+    <string name="ime_status_disabled">Keyboard penerima belum diaktifkan</string>
+    <string name="ime_status_enabled">Keyboard penerima sudah aktif, tetapi bukan keyboard saat ini</string>
+    <string name="ime_status_current">Keyboard penerima aktif dan sedang digunakan</string>
+    <string name="action_open_ime_settings">Buka pengaturan keyboard</string>
+    <string name="action_choose_ime">Pilih Keyboard Penerima BTyPort</string>
+    <string name="action_switch_ime">Kembali ke keyboard lain</string>
+    <string name="ime_headless_hint">Keyboard Penerima BTyPort hanya menampilkan bilah status tanpa tombol sentuh. Gunakan \"Kembali ke keyboard lain\" di bagian atas saat membutuhkan keyboard biasa.</string>
+    <string name="ime_panel_waiting">BTyPort · Menunggu SPP</string>
+    <string name="ime_panel_starting">BTyPort · Memulai SPP</string>
+    <string name="ime_panel_connected">BTyPort · Terhubung: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · Belum terhubung — buka Receiver</string>
+    <string name="editor_status_none">Target input: Belum fokus</string>
+    <string name="editor_status_ready">Target input: Siap menerima teks</string>
+    <string name="editor_status_sensitive">Target input: Kolom sensitif (penerimaan dijeda)</string>
+
+    <string name="section_test_input">5. Uji input SPP</string>
+    <string name="test_input_description">Pastikan status di atas menunjukkan Terhubung, lalu ketuk kolom ini. BTyPort tidak akan memunculkan tombol layar, dan teks SPP yang diterima akan langsung muncul di sini.</string>
+    <string name="test_input_hint">Teks jarak jauh yang masuk akan tampil di sini</string>
+    <string name="action_focus_test_input">Fokuskan kolom uji</string>
+    <string name="action_clear_test_input">Hapus teks uji</string>
+
+    <string name="notification_channel_name">Penerima teks SPP</string>
+    <string name="notification_starting">Memulai penerima SPP</string>
+    <string name="notification_listening">Menunggu perangkat yang diizinkan</string>
+    <string name="notification_connected">Terhubung ke %1$s</string>
+    <string name="notification_needs_action">Penerima memerlukan tindakan</string>
+    <string name="action_stop">Berhenti</string>
+
+    <string name="action_manage_allowlist">Kelola perangkat input yang diizinkan</string>
+    <string name="allowlist_empty">Belum ada perangkat tersanding yang diizinkan; sandingkan di pengaturan sistem lalu centang di daftar izin</string>
+    <string name="allowlist_unpaired">Perangkat belum tersanding (tidak tersedia)</string>
+</resources>

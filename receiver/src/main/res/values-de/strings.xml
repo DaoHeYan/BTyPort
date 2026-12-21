@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">BTyPort-Empfängertastatur</string>
+    <string name="setup_title">BTyPort Android-Empfänger</string>
+    <string name="setup_description">Empfängt SPP-Unicode-Text von gekoppelten Geräten auf der Positivliste und gibt ihn im aktiven Android-Eingabefeld ein.</string>
+    <string name="section_language">Sprache (Language)</string>
+    <string name="language_system">System folgen</string>
+
+    <string name="section_permission">1. Berechtigung für Geräte in der Nähe</string>
+    <string name="permission_granted">Bluetooth-Verbindungsberechtigung erteilt</string>
+    <string name="permission_missing">Bluetooth-Verbindungsberechtigung noch nicht erteilt</string>
+    <string name="action_grant_permission">Berechtigung für Geräte in der Nähe erteilen</string>
+    <string name="action_open_app_settings">App-Berechtigungseinstellungen öffnen</string>
+    <string name="notification_permission_granted">Empfängerstatus-Benachrichtigungen erlaubt</string>
+    <string name="notification_permission_optional">Benachrichtigungsberechtigung ist optional; aktiviere sie, um den Status in der Benachrichtigungsleiste zu sehen und den Empfang zu stoppen</string>
+    <string name="action_grant_notification_permission">Statusbenachrichtigungen erlauben</string>
+
+    <string name="section_paired_device">2. Positivliste für Ferneingabe</string>
+    <string name="paired_device_policy">Nur gekoppelte Geräte auf der Positivliste dürfen Text senden; Abwählen entzieht die Eingabeberechtigung.</string>
+    <string name="paired_device_permission_required">Erteile die Berechtigung für Geräte in der Nähe, um gekoppelte Geräte zu prüfen</string>
+    <string name="paired_device_count">Derzeit dürfen %1$d gekoppelte(s) Gerät(e) Text senden</string>
+    <string name="action_open_bluetooth_settings">Bluetooth-Einstellungen öffnen</string>
+
+    <string name="section_receiver">3. SPP-Empfängerdienst</string>
+    <string name="receiver_stopped">Noch nicht empfangsbereit; kopple dein Gerät und wähle die BTyPort-Empfängertastatur</string>
+    <string name="receiver_paused">Empfang gestoppt; tippe auf „Empfang starten“, um fortzufahren</string>
+    <string name="action_start_receiver">Empfang starten</string>
+    <string name="receiver_starting">Empfängerdienst wird gestartet…</string>
+    <string name="receiver_needs_permission">Berechtigung für Geräte in der Nähe erforderlich</string>
+    <string name="receiver_needs_bluetooth">Bluetooth ist ausgeschaltet</string>
+    <string name="receiver_needs_paired_device">Kopple das Gerät zuerst in den Bluetooth-Systemeinstellungen</string>
+    <string name="receiver_needs_input_method">Wähle die BTyPort-Empfängertastatur als aktuelle Tastatur aus</string>
+    <string name="receiver_listening">Warte auf SPP-Verbindung</string>
+    <string name="receiver_handshaking">Handshake mit %1$s…</string>
+    <string name="receiver_connected">Verbunden: %1$s</string>
+    <string name="receiver_error">Empfängerdienst vorübergehend nicht verfügbar; neuer Versuch folgt</string>
+    <string name="receiver_unavailable">Dieses Gerät unterstützt kein Bluetooth</string>
+    <string name="connected_device_none">Verbundenes Gerät: Keines</string>
+    <string name="connected_device_handshaking">Verbundenes Gerät: %1$s (Handshake)</string>
+    <string name="connected_device_connected">Verbundenes Gerät: %1$s</string>
+    <string name="peer_trusted_device">Vertrauenswürdiges Bluetooth-Gerät</string>
+
+    <string name="section_ime">4. Empfängertastatur einrichten</string>
+    <string name="ime_status_disabled">Empfängertastatur ist noch nicht aktiviert</string>
+    <string name="ime_status_enabled">Empfängertastatur ist aktiviert, aber nicht ausgewählt</string>
+    <string name="ime_status_current">Empfängertastatur ist aktiviert und als aktuelle Tastatur gesetzt</string>
+    <string name="action_open_ime_settings">Tastatureinstellungen öffnen</string>
+    <string name="action_choose_ime">BTyPort-Empfängertastatur auswählen</string>
+    <string name="action_switch_ime">Zurück zu einer anderen Tastatur wechseln</string>
+    <string name="ime_headless_hint">Die BTyPort-Empfängertastatur zeigt nur eine Statusleiste ohne Bildschirmtasten. Nutze oben „Zurück zu einer anderen Tastatur wechseln“, um deine normale Tastatur wiederherzustellen.</string>
+    <string name="ime_panel_waiting">BTyPort · Warte auf SPP</string>
+    <string name="ime_panel_starting">BTyPort · SPP startet</string>
+    <string name="ime_panel_connected">BTyPort · Verbunden: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · Nicht verbunden – Receiver öffnen</string>
+    <string name="editor_status_none">Eingabeziel: Nicht fokussiert</string>
+    <string name="editor_status_ready">Eingabeziel: Bereit für Text</string>
+    <string name="editor_status_sensitive">Eingabeziel: Sensibles Feld (Empfang pausiert)</string>
+
+    <string name="section_test_input">5. SPP-Eingabetest</string>
+    <string name="test_input_description">Prüfe oben, dass „Verbunden“ angezeigt wird, und tippe dann in dieses Feld. BTyPort blendet keine Tasten ein; empfangener SPP-Text erscheint direkt hier.</string>
+    <string name="test_input_hint">Empfangener Ferntext erscheint hier</string>
+    <string name="action_focus_test_input">Testeingabefeld fokussieren</string>
+    <string name="action_clear_test_input">Testtext löschen</string>
+
+    <string name="notification_channel_name">SPP-Textempfänger</string>
+    <string name="notification_starting">SPP-Empfänger startet</string>
+    <string name="notification_listening">Warte auf freigegebenes Gerät</string>
+    <string name="notification_connected">Verbunden mit %1$s</string>
+    <string name="notification_needs_action">Empfänger erfordert Aufmerksamkeit</string>
+    <string name="action_stop">Stopp</string>
+
+    <string name="action_manage_allowlist">Zugelassene Eingabegeräte verwalten</string>
+    <string name="allowlist_empty">Noch keine gekoppelten Geräte zugelassen; kopple sie in den Systemeinstellungen und wähle sie dann in der Positivliste aus</string>
+    <string name="allowlist_unpaired">Nicht gekoppeltes Gerät (derzeit nicht verfügbar)</string>
+</resources>

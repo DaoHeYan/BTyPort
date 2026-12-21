@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Main, settings, picker, popup and splash surfaces. -->
+    <color name="ui_bg_top">#0E1722</color>
+    <color name="ui_bg_bottom">#111F2F</color>
+    <color name="ui_surface">#111D2A</color>
+    <color name="ui_surface_muted">#172635</color>
+    <color name="ui_surface_strong">#1E3043</color>
+    <color name="ui_joystick_base">#203142</color>
+    <color name="ui_joystick_thumb">#647C94</color>
+    <color name="ui_text_primary">#E6EDF6</color>
+    <color name="ui_text_secondary">#C2CDDB</color>
+    <color name="ui_text_tertiary">#AAB7C8</color>
+    <color name="ui_accent">#A4C9FF</color>
+    <color name="ui_accent_soft">#003B66</color>
+    <color name="ui_danger">#FFB4AB</color>
+
+    <!-- Remote is deliberately dark in every system appearance; do not invert it again. -->
+    <color name="ui_remote_bg">#101010</color>
+    <color name="ui_remote_panel">#1F1F1F</color>
+    <color name="ui_remote_pad">#343434</color>
+    <color name="ui_remote_text">#EAF4E7</color>
+
+    <!-- All status text is rendered on ui_surface_strong. -->
+    <color name="status_connected">#72DD90</color>
+    <color name="status_connecting">#FFC167</color>
+    <color name="status_idle">@color/ui_text_tertiary</color>
+    <color name="status_error">#FFB4AB</color>
+
+    <!-- Material 3 dark roles, paired with the full role mapping in themes.xml. -->
+    <color name="md_primary">#A4C9FF</color>
+    <color name="md_on_primary">#00315A</color>
+    <color name="md_primary_container">#004A7C</color>
+    <color name="md_on_primary_container">#D2E3FF</color>
+    <color name="md_secondary">#BBC7DB</color>
+    <color name="md_on_secondary">#253140</color>
+    <color name="md_secondary_container">#3B4858</color>
+    <color name="md_on_secondary_container">#D7E3F7</color>
+    <color name="md_tertiary">#D9BDE4</color>
+    <color name="md_on_tertiary">#3C2947</color>
+    <color name="md_tertiary_container">#543F5E</color>
+    <color name="md_on_tertiary_container">#F5D9FF</color>
+    <color name="md_error">#FFB4AB</color>
+    <color name="md_on_error">#690005</color>
+    <color name="md_error_container">#93000A</color>
+    <color name="md_on_error_container">#FFDAD6</color>
+    <color name="md_surface">#101C29</color>
+    <color name="md_on_surface">#E1E8F0</color>
+    <color name="md_surface_variant">#424C59</color>
+    <color name="md_on_surface_variant">#C4CFDC</color>
+    <color name="md_outline">#8D99A8</color>
+    <color name="md_outline_variant">#424C59</color>
+    <color name="md_background">#101C29</color>
+    <color name="md_on_background">#E1E8F0</color>
+    <color name="md_surface_inverse">#E1E8F0</color>
+    <color name="md_on_surface_inverse">#27313D</color>
+    <color name="md_primary_inverse">#005B9E</color>
+    <color name="md_surface_dim">#101C29</color>
+    <color name="md_surface_bright">#354452</color>
+    <color name="md_surface_container_lowest">#0A141F</color>
+    <color name="md_surface_container_low">#14212F</color>
+    <color name="md_surface_container">#172635</color>
+    <color name="md_surface_container_high">#1C2D3D</color>
+    <color name="md_surface_container_highest">#233548</color>
+</resources>

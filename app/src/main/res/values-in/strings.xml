@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">Pengaturan</string>
+    <string name="cd_mode_switch">Alihkan mode keyboard / remote</string>
+    <string name="cd_key_input_switch">Ganti metode input komputer (Win+Space)</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_tv_power">Daya</string>
+    <string name="cd_tv_home">Beranda</string>
+    <string name="cd_tv_back">Kembali</string>
+    <string name="cd_tv_play_pause">Putar / Jeda</string>
+    <string name="cd_tv_volume_up">Perbesar volume</string>
+    <string name="cd_tv_volume_down">Perkecil volume</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Simpan</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_exit">Keluar</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="action_go_settings">Buka pengaturan</string>
+    <string name="action_go_bt_settings">Buka pengaturan Bluetooth</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">Belum terhubung</string>
+    <string name="status_connecting">Menghubungkan</string>
+    <string name="status_switching">Beralih</string>
+    <string name="status_bt_permission_missing">⚠️ Tanpa izin Bluetooth</string>
+    <string name="touchpad_hint_keyboard">Geser 1 jari | gulir 2 jari | gulir tepi kanan | ketuk / ketuk dua kali</string>
+    <string name="touchpad_hint_remote">Touchpad remote | ketuk untuk konfirmasi</string>
+    <string name="toast_bt_permission_required">Izin Bluetooth diperlukan untuk menggunakan fitur ini</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">Perangkat tersanding (ketuk untuk menghubungkan)</string>
+    <string name="title_available_devices">Perangkat tersedia (ketuk untuk menyandingkan)</string>
+    <string name="action_scan_devices">Cari perangkat baru</string>
+    <string name="action_add_manage_device">➕ Tambah/kelola perangkat</string>
+    <string name="device_list_long_press_hint">Tahan untuk mengganti nama atau menghapus</string>
+    <string name="device_name_hint">Nama perangkat</string>
+    <string name="device_unknown">Perangkat tidak dikenal</string>
+    <string name="dlg_device_enable_spp">Aktifkan SPP (saluran Helper)</string>
+    <string name="dlg_device_enable_spp_desc">Untuk input teks langsung dan touchpad lebih mulus. Matikan untuk perangkat khusus HID (mis. TV box).</string>
+    <string name="dlg_device_enable_ptp">Aktifkan Touchpad Presisi (PTP)</string>
+    <string name="dlg_device_enable_ptp_desc">Khusus Linux (perlu SPP). Menggantikan mouse; perlu penyandingan ulang setelah diubah.</string>
+    <string name="status_scanning">Mencari…</string>
+    <string name="status_pairing">Menyandingkan…</string>
+    <string name="status_pairing_pin">Menyandingkan: konfirmasikan PIN di permintaan sistem…</string>
+    <string name="toast_bt_not_supported">Perangkat ini tidak mendukung Bluetooth</string>
+    <string name="toast_bt_permission_missing">Izin Bluetooth tidak ada, aktifkan di Pengaturan</string>
+    <string name="toast_no_paired_devices">Tidak ada perangkat tersanding untuk dihubungkan</string>
+    <string name="toast_pairing_in_progress">Penyandingan sedang berlangsung, harap tunggu…</string>
+    <string name="toast_pairing_with">Menyandingkan: %1$s…</string>
+    <string name="toast_cannot_start_pairing">Tidak dapat memulai penyandingan, coba lagi</string>
+    <string name="toast_pairing_failed_reason">Penyandingan gagal: %1$s</string>
+    <string name="toast_register_events_failed">Gagal mendaftarkan event Bluetooth: %1$s</string>
+    <string name="toast_enable_bluetooth_first">Aktifkan Bluetooth terlebih dahulu</string>
+    <string name="toast_scan_permission_missing">Izin pemindaian tidak ada</string>
+    <string name="toast_no_new_devices">Tidak ada perangkat baru ditemukan</string>
+    <string name="toast_pairing_success">Tersanding: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">Penyandingan gagal atau dibatalkan, coba lagi</string>
+    <string name="toast_scan_failed">Tidak dapat memulai pemindaian Bluetooth. Periksa Bluetooth dan izin, lalu coba lagi.</string>
+    <string name="select_device_prompt">📱 Pilih perangkat tersanding…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">SPP dinonaktifkan untuk perangkat ini, aktifkan di pengaturan perangkat</string>
+    <string name="toast_connect_device_first">Hubungkan perangkat Bluetooth terlebih dahulu</string>
+    <string name="status_spp_connected">SPP terhubung (input teks siap)</string>
+    <string name="spp_switch_connecting">SPP menghubungkan; menggunakan %1$s. Ketuk untuk membatalkan.</string>
+    <string name="spp_switch_label_connecting">SPP\nHubung…</string>
+    <string name="spp_switch_label_retrying">SPP\nUlang…</string>
+    <string name="spp_switch_retrying">SPP menghubungkan ulang; menggunakan %1$s. Ketuk untuk membatalkan.</string>
+    <string name="spp_switch_failed">SPP tidak tersedia; menggunakan %1$s. Ketuk untuk mencoba lagi.</string>
+    <string name="spp_switch_incompatible">Versi penerima SPP tidak kompatibel; menggunakan %1$s. Perbarui Helper di komputer, lalu ketuk untuk mencoba lagi.</string>
+    <string name="toast_spp_incompatible_peer">Versi Helper tidak kompatibel. Perbarui Helper di komputer.</string>
+    <string name="status_spp_disconnected">SPP terputus</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">Izin perangkat di sekitar diperlukan</string>
+    <string name="dlg_nearby_perm_msg">Aplikasi ini memerlukan izin \"Perangkat di sekitar / Bluetooth\" untuk berfungsi.\nAktifkan secara manual di pengaturan sistem.</string>
+    <string name="dlg_no_bt_perm_msg">Tanpa izin Bluetooth, aplikasi tidak dapat menghubungkan dan mengontrol perangkat. Berikan izin.</string>
+    <string name="dlg_edit_delete_title">Edit atau hapus perangkat</string>
+    <string name="toast_ptp_changed">Pengaturan PTP diubah. Hubungkan kembali perangkat ini, lalu hapus dan sandingkan ulang di PC agar berlaku.</string>
+    <string name="dlg_exit_title">Keluar dari BTyPort?</string>
+    <string name="dlg_exit_msg">Putuskan Bluetooth dan tutup BTyPort?</string>
+    <string name="dlg_conn_error_title">Masalah koneksi</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">menghubungkan</string>
+    <string name="state_disconnecting">memutuskan</string>
+    <string name="msg_bt_stuck">Bluetooth macet di status %1$s terlalu lama. Matikan lalu nyalakan kembali Bluetooth ponsel, lalu hubungkan lagi.</string>
+    <string name="msg_bt_no_response">Layanan Bluetooth tidak merespons. Matikan lalu nyalakan kembali Bluetooth di pengaturan sistem, lalu hubungkan lagi.</string>
+    <string name="msg_ptp_reconnect_stopped">Koneksi PTP gagal berulang kali, sehingga koneksi ulang otomatis dijeda. Matikan PTP, hapus penyandingan lama di kedua perangkat, lalu sandingkan kembali.</string>
+    <string name="toast_dirty_restart">Sesi sebelumnya tidak berakhir secara normal. Jika koneksi gagal, matikan lalu nyalakan kembali Bluetooth di pengaturan sistem.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">Koneksi Bluetooth</string>
+    <string name="notif_connected">Terhubung: %1$s</string>
+    <string name="notif_waiting">Menunggu koneksi…</string>
+    <string name="notif_connection_error">⚠️ Masalah koneksi, buka aplikasi untuk memeriksa</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Pengaturan</string>
+    <string name="settings_version_format">Versi: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">Mode input</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">Untuk Linux + IBus. Mengirim via `Ctrl+Shift+U` + kode Unicode heksadesimal + Enter. Tidak perlu pengaturan tambahan di PC, tetapi hanya berfungsi di kolom yang ditangani IBus.</string>
+    <string name="inputmode_title_unicode_dec">Unicode Desimal (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">Berfungsi di kontrol Rich Edit seperti Word / Outlook / Project. Mengirim `Alt + kode Unicode desimal` langsung dan dapat memasukkan emoji (mis. 🎉). Tidak didukung di kontrol Edit biasa atau kolom browser.</string>
+    <string name="settings_input_mode_hint_configured">Centang mode yang sering digunakan. Ketuk nama mode di layar utama untuk berpindah di antara yang dicentang.</string>
+    <string name="settings_input_mode_hint_default">\"%1$s\" diaktifkan secara default sesuai bahasa ponsel.</string>
+    <string name="settings_input_mode_footer">SPP (via Helper) dialihkan di bagian atas layar utama, tidak dipilih di sini.</string>
+    <string name="settings_section_connection">Koneksi</string>
+    <string name="settings_keep_connection">Pertahankan koneksi di latar belakang</string>
+    <string name="settings_keep_connection_hint">Jangan putuskan saat tidak aktif di latar belakang. Keluar atau menghapus aplikasi dari daftar terbaru tetap memutus koneksi; penghemat baterai sistem dapat mengganggu koneksi.</string>
+    <string name="settings_section_language">Bahasa (Language)</string>
+    <string name="settings_language_hint">Pilih bahasa tampilan aplikasi. Berlaku segera.</string>
+    <string name="settings_language_system">Ikuti sistem</string>
+    <string name="settings_section_about">Tentang</string>
+    <string name="settings_sponsor_action">Dukung (Ko-fi)</string>
+    <string name="toast_no_browser">Tidak ditemukan browser untuk membuka %1$s</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">Tombol arah</string>
+    <string name="joystick_pointer">Penunjuk</string>
+    <string name="joystick_pointer_unavailable">Hanya arah</string>
+    <string name="joystick_pointer_requires_mouse">Mode penunjuk memerlukan koneksi mouse HID atau SPP. Gunakan touchpad dalam mode PTP asli.</string>
+    <string name="keyboard_toggle_help">Buka keyboard; tahan untuk menghapus riwayat input ponsel</string>
+    <string name="toast_input_history_reset">Riwayat input ponsel dihapus. Lanjutkan dari posisi kursor komputer saat ini.</string>
+    <string name="toast_text_delivery_failed">Pengiriman teks tidak dapat dikonfirmasi. Pengiriman sisa teks dan Enter dihentikan. Periksa teks di komputer sebelum melanjutkan.</string>
+    <string name="warning_text_blocked_pre_injection">Jendela ini menolak input teks (misalnya jendela administrator). Tidak ada teks yang diketik. Beralihlah kembali ke jendela biasa untuk melanjutkan.</string>
+    <string name="settings_battery_opt_action">Izinkan penggunaan baterai tanpa batas</string>
+    <string name="settings_battery_opt_exempted">Dikecualikan dari pengoptimalan baterai</string>
+    <string name="settings_battery_opt_dlg_msg">Agar penghemat daya sistem tidak memutus koneksi Bluetooth di latar belakang, kecualikan BTyPort dari pengoptimalan baterai?</string>
+    <string name="warning_text_unsupported_encoding">Mode input saat ini (%1$s) tidak mendukung sebagian karakter dalam teks ini. Tidak ada yang dikirim; ganti mode atau aktifkan SPP.</string>
+    <string name="warning_continue_typing">Lanjut ketik</string>
+    <string name="warning_dismiss">Tutup</string>
+    <string name="toast_reopen_keyboard_to_resume">Input teks dijeda. Ketuk tombol papan ketik untuk melanjutkan.</string>
+</resources>

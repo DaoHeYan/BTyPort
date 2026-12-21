@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="#0e78da" />
+  <g transform="translate(9.397362,-10.949747)" fill="none" stroke="#ffffff" stroke-width="23.3">
+    <ellipse cx="343.23868" cy="280.81332" rx="11.881577" ry="11.648606" />
+    <ellipse cx="343.23868" cy="198.33414" rx="11.881577" ry="11.648606" />
+    <ellipse cx="139.82446" cy="274.57068" rx="11.881577" ry="11.648606" />
+    <ellipse cx="243.22182" cy="196.2128" rx="11.881577" ry="11.648606" />
+    <ellipse cx="244.75735" cy="278.92892" rx="11.881577" ry="11.648606" />
+    <ellipse cx="141.60144" cy="196.79599" rx="11.881577" ry="11.648606" />
+  </g>
+  <rect x="38.580536" y="87.207642" width="434.83893" height="333.58472" ry="110.27386" fill="none" stroke="#ffffff" stroke-width="30.2306" />
+  <rect x="122.5" y="336.15073" width="267" height="6" ry="3" fill="none" stroke="#ffffff" stroke-width="23.3" />
+  <rect x="193.89594" y="364.28131" width="123.03657" height="61.518253" rx="0" ry="19.445436" fill="#ffffff" />
+</svg>

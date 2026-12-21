@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">Ajustes</string>
+    <string name="cd_mode_switch">Cambiar modo teclado / control remoto</string>
+    <string name="cd_key_input_switch">Cambiar método de entrada del PC (Win+Space)</string>
+    <string name="cd_back">Atrás</string>
+    <string name="cd_tv_power">Encendido</string>
+    <string name="cd_tv_home">Inicio</string>
+    <string name="cd_tv_back">Atrás</string>
+    <string name="cd_tv_play_pause">Reproducir / Pausar</string>
+    <string name="cd_tv_volume_up">Subir volumen</string>
+    <string name="cd_tv_volume_down">Bajar volumen</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Guardar</string>
+    <string name="action_delete">Eliminar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_exit">Salir</string>
+    <string name="action_retry">Reintentar</string>
+    <string name="action_go_settings">Ir a ajustes</string>
+    <string name="action_go_bt_settings">Ir a ajustes de Bluetooth</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">Sin conexión</string>
+    <string name="status_connecting">Conectando</string>
+    <string name="status_switching">Cambiando</string>
+    <string name="status_bt_permission_missing">⚠️ Sin permiso Bluetooth</string>
+    <string name="touchpad_hint_keyboard">Mover con 1 dedo | desplazar con 2 dedos | borde derecho desplaza | toque / doble toque</string>
+    <string name="touchpad_hint_remote">Panel táctil del control | toca para confirmar</string>
+    <string name="toast_bt_permission_required">Se requiere permiso de Bluetooth para usar esta función</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">Dispositivos emparejados (toca para conectar)</string>
+    <string name="title_available_devices">Dispositivos disponibles (toca para emparejar)</string>
+    <string name="action_scan_devices">Buscar nuevos dispositivos</string>
+    <string name="action_add_manage_device">➕ Añadir/gestionar dispositivo</string>
+    <string name="device_list_long_press_hint">Mantén pulsado para renombrar o eliminar</string>
+    <string name="device_name_hint">Nombre del dispositivo</string>
+    <string name="device_unknown">Dispositivo desconocido</string>
+    <string name="dlg_device_enable_spp">Activar SPP (canal Helper)</string>
+    <string name="dlg_device_enable_spp_desc">Permite entrada directa de texto y panel táctil más fluido. Desactívalo en dispositivos solo HID (como TV Box).</string>
+    <string name="dlg_device_enable_ptp">Activar panel táctil de precisión (PTP)</string>
+    <string name="dlg_device_enable_ptp_desc">Solo Linux (requiere SPP). Sustituye al ratón; requiere volver a emparejar al cambiar.</string>
+    <string name="status_scanning">Buscando…</string>
+    <string name="status_pairing">Emparejando…</string>
+    <string name="status_pairing_pin">Emparejando: confirma el PIN en el aviso del sistema…</string>
+    <string name="toast_bt_not_supported">Este dispositivo no admite Bluetooth</string>
+    <string name="toast_bt_permission_missing">Falta permiso de Bluetooth, actívalo en Ajustes</string>
+    <string name="toast_no_paired_devices">No hay dispositivos emparejados disponibles para conectar</string>
+    <string name="toast_pairing_in_progress">Emparejamiento en curso, espera…</string>
+    <string name="toast_pairing_with">Emparejando: %1$s…</string>
+    <string name="toast_cannot_start_pairing">No se puede iniciar el emparejamiento, reinténtalo</string>
+    <string name="toast_pairing_failed_reason">Error de emparejamiento: %1$s</string>
+    <string name="toast_register_events_failed">Error al registrar eventos de Bluetooth: %1$s</string>
+    <string name="toast_enable_bluetooth_first">Activa primero el Bluetooth</string>
+    <string name="toast_scan_permission_missing">Falta permiso de búsqueda</string>
+    <string name="toast_no_new_devices">No se encontraron dispositivos nuevos</string>
+    <string name="toast_pairing_success">Emparejado: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">Emparejamiento fallido o cancelado, reinténtalo</string>
+    <string name="toast_scan_failed">No se pudo iniciar la búsqueda Bluetooth. Revisa Bluetooth y los permisos e inténtalo de nuevo.</string>
+    <string name="select_device_prompt">📱 Elegir un dispositivo emparejado…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">SPP está desactivado para este dispositivo, actívalo en los ajustes del dispositivo</string>
+    <string name="toast_connect_device_first">Conecta primero un dispositivo Bluetooth</string>
+    <string name="status_spp_connected">SPP conectado (entrada de texto lista)</string>
+    <string name="spp_switch_connecting">SPP conectando; usando %1$s. Toca para cancelar.</string>
+    <string name="spp_switch_label_connecting">SPP\nConect.</string>
+    <string name="spp_switch_label_retrying">SPP\nReint.</string>
+    <string name="spp_switch_retrying">SPP reconectando; usando %1$s. Toca para cancelar.</string>
+    <string name="spp_switch_failed">SPP no disponible; usando %1$s. Toca para reintentar.</string>
+    <string name="spp_switch_incompatible">La versión del receptor SPP es incompatible; usando %1$s. Actualiza el Helper en la PC y toca para reintentar.</string>
+    <string name="toast_spp_incompatible_peer">La versión del Helper es incompatible. Actualiza el Helper en la PC.</string>
+    <string name="status_spp_disconnected">SPP desconectado</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">Se necesita permiso de dispositivos cercanos</string>
+    <string name="dlg_nearby_perm_msg">Esta app necesita el permiso «Dispositivos cercanos / Bluetooth» para funcionar.\nActívalo manualmente en los ajustes del sistema.</string>
+    <string name="dlg_no_bt_perm_msg">Sin permiso de Bluetooth la app no puede conectarse ni controlar dispositivos. Concede el permiso.</string>
+    <string name="dlg_edit_delete_title">Editar o eliminar dispositivo</string>
+    <string name="toast_ptp_changed">Ajuste PTP cambiado. Vuelve a conectar este dispositivo y elimínalo y vuelve a emparejarlo en el PC para que surta efecto.</string>
+    <string name="dlg_exit_title">¿Salir de BTyPort?</string>
+    <string name="dlg_exit_msg">¿Desconectar el Bluetooth y cerrar BTyPort?</string>
+    <string name="dlg_conn_error_title">Problema de conexión</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">conectando</string>
+    <string name="state_disconnecting">desconectando</string>
+    <string name="msg_bt_stuck">El Bluetooth lleva demasiado tiempo %1$s. Apaga y enciende el Bluetooth del teléfono y vuelve a conectar.</string>
+    <string name="msg_bt_no_response">El servicio de Bluetooth no responde. Apaga y enciende el Bluetooth en los ajustes del sistema y vuelve a conectar.</string>
+    <string name="msg_ptp_reconnect_stopped">La conexión PTP falló repetidamente y se pausó la reconexión automática. Desactiva PTP, elimina el emparejamiento anterior en ambos dispositivos y vuelve a emparejarlos.</string>
+    <string name="toast_dirty_restart">La sesión anterior no se cerró correctamente. Si falla la conexión, desactiva y vuelve a activar Bluetooth en los ajustes del sistema.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">Conexión Bluetooth</string>
+    <string name="notif_connected">Conectado: %1$s</string>
+    <string name="notif_waiting">Esperando conexión…</string>
+    <string name="notif_connection_error">⚠️ Problema de conexión, abre la app para revisar</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Ajustes</string>
+    <string name="settings_version_format">Versión: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">Modo de entrada</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">Para Linux + IBus. Envía con `Ctrl+Shift+U` + código hex + Enter. No requiere configuración extra en el PC, pero solo funciona en campos gestionados por IBus.</string>
+    <string name="inputmode_title_unicode_dec">Unicode decimal (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">Funciona en controles Rich Edit como Word / Outlook / Project. Envía `Alt + código decimal` directamente y permite emoji (p. ej. 🎉). No se admite en controles Edit normales ni en campos del navegador.</string>
+    <string name="settings_input_mode_hint_configured">Marca los modos que usas a menudo. Toca el nombre del modo en la pantalla principal para alternar entre los marcados.</string>
+    <string name="settings_input_mode_hint_default">«%1$s» activado por defecto según el idioma del teléfono.</string>
+    <string name="settings_input_mode_footer">SPP (vía Helper) se cambia arriba en la pantalla principal, no se elige aquí.</string>
+    <string name="settings_section_connection">Conexión</string>
+    <string name="settings_keep_connection">Mantener conexión en segundo plano</string>
+    <string name="settings_keep_connection_hint">No desconectar por inactividad en segundo plano. Salir o quitar la aplicación de recientes sigue desconectando; el ahorro de energía del sistema puede interrumpir la conexión.</string>
+    <string name="settings_section_language">Idioma (Language)</string>
+    <string name="settings_language_hint">Elige el idioma de la app. Surte efecto de inmediato.</string>
+    <string name="settings_language_system">Seguir el sistema</string>
+    <string name="settings_section_about">Acerca de</string>
+    <string name="settings_sponsor_action">Apoyar (Ko-fi)</string>
+    <string name="toast_no_browser">No se encontró un navegador para abrir %1$s</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">Dirección</string>
+    <string name="joystick_pointer">Puntero</string>
+    <string name="joystick_pointer_unavailable">Solo dirección</string>
+    <string name="joystick_pointer_requires_mouse">El modo de puntero requiere una conexión de ratón HID o SPP. Usa el panel táctil en modo PTP nativo.</string>
+    <string name="keyboard_toggle_help">Abrir teclado; mantener pulsado para borrar el historial de entrada del teléfono</string>
+    <string name="toast_input_history_reset">Historial de entrada del teléfono borrado. Continúa desde el cursor actual de la PC.</string>
+    <string name="toast_text_delivery_failed">No se pudo confirmar la entrega del texto. Se detuvo el envío del texto restante y de Enter. Revisa el texto en la PC antes de continuar.</string>
+    <string name="warning_text_blocked_pre_injection">Esta ventana rechazó la entrada de texto (por ejemplo, una ventana de administrador). No se escribió nada. Vuelve a una ventana normal para seguir escribiendo.</string>
+    <string name="settings_battery_opt_action">Permitir uso de batería sin restricciones</string>
+    <string name="settings_battery_opt_exempted">Exento de optimización de batería</string>
+    <string name="settings_battery_opt_dlg_msg">Para evitar que el ahorro de energía corte la conexión Bluetooth en segundo plano, se recomienda excluir a BTyPort de la optimización de batería. ¿Ir a ajustes?</string>
+    <string name="warning_text_unsupported_encoding">El modo de entrada actual (%1$s) no admite algunos caracteres de este texto. No se envió nada; cambia de modo o activa SPP.</string>
+    <string name="warning_continue_typing">Reanudar texto</string>
+    <string name="warning_dismiss">Cerrar</string>
+    <string name="toast_reopen_keyboard_to_resume">La entrada de texto está en pausa. Toca el botón del teclado para continuar.</string>
+</resources>

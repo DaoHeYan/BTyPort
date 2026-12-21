@@ -1,0 +1,4 @@
+﻿Lưu ý cài đặt BTyPort Helper
+
+■ Tự khởi động khi đăng nhập
+Đánh dấu tùy chọn tự khởi động sẽ tạo tác vụ Task Scheduler để chạy Helper ngay khi đăng nhập Windows mà không bị trễ. Bạn có thể tắt bất cứ lúc nào trong cửa sổ chính của Helper.

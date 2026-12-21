@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Bàn phím nhận BTyPort</string>
+    <string name="setup_title">Bộ nhận BTyPort cho Android</string>
+    <string name="setup_description">Nhận văn bản Unicode qua SPP từ các thiết bị đã ghép nối trong danh sách cho phép và nhập vào ô văn bản đang mở trên Android.</string>
+    <string name="section_language">Ngôn ngữ (Language)</string>
+    <string name="language_system">Theo hệ thống</string>
+
+    <string name="section_permission">1. Quyền thiết bị ở gần</string>
+    <string name="permission_granted">Đã cấp quyền kết nối Bluetooth</string>
+    <string name="permission_missing">Chưa cấp quyền kết nối Bluetooth</string>
+    <string name="action_grant_permission">Cấp quyền thiết bị ở gần</string>
+    <string name="action_open_app_settings">Mở cài đặt quyền ứng dụng</string>
+    <string name="notification_permission_granted">Đã cho phép thông báo trạng thái nhận</string>
+    <string name="notification_permission_optional">Quyền thông báo là tùy chọn; bật để xem trạng thái và dừng nhận từ thanh thông báo</string>
+    <string name="action_grant_notification_permission">Cho phép thông báo trạng thái</string>
+
+    <string name="section_paired_device">2. Danh sách cho phép nhập từ xa</string>
+    <string name="paired_device_policy">Chỉ thiết bị đã ghép nối và nằm trong danh sách cho phép mới được gửi văn bản; bỏ đánh dấu sẽ thu hồi quyền nhập.</string>
+    <string name="paired_device_permission_required">Hãy cấp quyền thiết bị ở gần để kiểm tra trạng thái ghép nối</string>
+    <string name="paired_device_count">Hiện cho phép %1$d thiết bị đã ghép nối gửi văn bản</string>
+    <string name="action_open_bluetooth_settings">Mở cài đặt Bluetooth</string>
+
+    <string name="section_receiver">3. Dịch vụ nhận SPP</string>
+    <string name="receiver_stopped">Chưa tự động lắng nghe; hãy ghép nối thiết bị và chọn Bàn phím nhận BTyPort</string>
+    <string name="receiver_paused">Đã dừng nhận; chạm \"Bắt đầu nhận\" để tiếp tục</string>
+    <string name="action_start_receiver">Bắt đầu nhận</string>
+    <string name="receiver_starting">Đang khởi động dịch vụ nhận…</string>
+    <string name="receiver_needs_permission">Cần quyền thiết bị ở gần</string>
+    <string name="receiver_needs_bluetooth">Bluetooth chưa bật</string>
+    <string name="receiver_needs_paired_device">Hãy ghép nối thiết bị trong cài đặt Bluetooth của hệ thống trước</string>
+    <string name="receiver_needs_input_method">Hãy đặt Bàn phím nhận BTyPort làm bàn phím hiện tại</string>
+    <string name="receiver_listening">Đang chờ kết nối SPP</string>
+    <string name="receiver_handshaking">Đang bắt tay giao thức với %1$s…</string>
+    <string name="receiver_connected">Đã kết nối: %1$s</string>
+    <string name="receiver_error">Dịch vụ nhận tạm thời không khả dụng; đang thử lại</string>
+    <string name="receiver_unavailable">Thiết bị này không hỗ trợ Bluetooth</string>
+    <string name="connected_device_none">Thiết bị đang kết nối: Không có</string>
+    <string name="connected_device_handshaking">Thiết bị đang kết nối: %1$s (đang bắt tay)</string>
+    <string name="connected_device_connected">Thiết bị đang kết nối: %1$s</string>
+    <string name="peer_trusted_device">Thiết bị Bluetooth tin cậy</string>
+
+    <string name="section_ime">4. Cài đặt bàn phím nhận</string>
+    <string name="ime_status_disabled">Bàn phím nhận chưa được bật</string>
+    <string name="ime_status_enabled">Bàn phím nhận đã bật nhưng chưa phải bàn phím hiện tại</string>
+    <string name="ime_status_current">Bàn phím nhận đã bật và đang được chọn</string>
+    <string name="action_open_ime_settings">Mở cài đặt bàn phím</string>
+    <string name="action_choose_ime">Chọn Bàn phím nhận BTyPort</string>
+    <string name="action_switch_ime">Chuyển về bàn phím khác</string>
+    <string name="ime_headless_hint">Bàn phím nhận BTyPort chỉ hiển thị một thanh trạng thái và không có phím cảm ứng. Khi cần quay lại bàn phím thường dùng, hãy nhấn \"Chuyển về bàn phím khác\" ở đầu trang.</string>
+    <string name="ime_panel_waiting">BTyPort · Đang chờ SPP</string>
+    <string name="ime_panel_starting">BTyPort · Đang bật SPP</string>
+    <string name="ime_panel_connected">BTyPort · Đã kết nối: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · Chưa kết nối — hãy mở Receiver</string>
+    <string name="editor_status_none">Ô nhập đích: Chưa có tiêu điểm</string>
+    <string name="editor_status_ready">Ô nhập đích: Sẵn sàng nhận văn bản</string>
+    <string name="editor_status_sensitive">Ô nhập đích: Trường nhạy cảm (tạm dừng nhận)</string>
+
+    <string name="section_test_input">5. Kiểm tra nhập SPP</string>
+    <string name="test_input_description">Hãy kiểm tra phía trên hiển thị Đã kết nối rồi chạm vào ô này. BTyPort không bật bàn phím ảo và văn bản SPP nhận được sẽ hiện trực tiếp tại đây.</string>
+    <string name="test_input_hint">Văn bản gửi từ xa sẽ hiển thị ở đây</string>
+    <string name="action_focus_test_input">Đặt tiêu điểm vào ô kiểm tra</string>
+    <string name="action_clear_test_input">Xóa văn bản kiểm tra</string>
+
+    <string name="notification_channel_name">Nhận văn bản SPP</string>
+    <string name="notification_starting">Đang khởi động bộ nhận SPP</string>
+    <string name="notification_listening">Đang chờ thiết bị được phép kết nối</string>
+    <string name="notification_connected">Đã kết nối với %1$s</string>
+    <string name="notification_needs_action">Bộ nhận cần kiểm tra</string>
+    <string name="action_stop">Dừng</string>
+
+    <string name="action_manage_allowlist">Quản lý thiết bị được phép nhập</string>
+    <string name="allowlist_empty">Chưa cho phép thiết bị đã ghép nối nào; hãy ghép nối trong hệ thống rồi mở danh sách cho phép để chọn</string>
+    <string name="allowlist_unpaired">Thiết bị chưa ghép nối (hiện không khả dụng)</string>
+</resources>

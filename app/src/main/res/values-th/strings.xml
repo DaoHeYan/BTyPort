@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">การตั้งค่า</string>
+    <string name="cd_mode_switch">สลับโหมดแป้นพิมพ์ / รีโมท</string>
+    <string name="cd_key_input_switch">สลับภาษาแป้นพิมพ์คอมพิวเตอร์ (Win+Space)</string>
+    <string name="cd_back">ย้อนกลับ</string>
+    <string name="cd_tv_power">เปิด/ปิด</string>
+    <string name="cd_tv_home">หน้าหลัก</string>
+    <string name="cd_tv_back">ย้อนกลับ</string>
+    <string name="cd_tv_play_pause">เล่น / หยุดชั่วคราว</string>
+    <string name="cd_tv_volume_up">เพิ่มเสียง</string>
+    <string name="cd_tv_volume_down">ลดเสียง</string>
+
+    <!-- Common actions -->
+    <string name="action_save">บันทึก</string>
+    <string name="action_delete">ลบ</string>
+    <string name="action_cancel">ยกเลิก</string>
+    <string name="action_close">ปิด</string>
+    <string name="action_exit">ออก</string>
+    <string name="action_retry">ลองอีกครั้ง</string>
+    <string name="action_go_settings">ไปที่การตั้งค่า</string>
+    <string name="action_go_bt_settings">ไปที่การตั้งค่า Bluetooth</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">ยังไม่เชื่อมต่อ</string>
+    <string name="status_connecting">กำลังเชื่อมต่อ</string>
+    <string name="status_switching">กำลังสลับ</string>
+    <string name="status_bt_permission_missing">⚠️ ไม่มีสิทธิ์ Bluetooth</string>
+    <string name="touchpad_hint_keyboard">เลื่อน 1 นิ้ว | เลื่อนหน้าจอ 2 นิ้ว | เลื่อนขอบขวา | แตะ / แตะสองครั้ง</string>
+    <string name="touchpad_hint_remote">ทัชแพดรีโมท | แตะเพื่อยืนยัน</string>
+    <string name="toast_bt_permission_required">ต้องมีสิทธิ์ Bluetooth เพื่อใช้ฟังก์ชันนี้</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">อุปกรณ์ที่จับคู่แล้ว (แตะเพื่อเชื่อมต่อ)</string>
+    <string name="title_available_devices">อุปกรณ์ที่ใช้ได้ (แตะเพื่อจับคู่)</string>
+    <string name="action_scan_devices">ค้นหาอุปกรณ์ใหม่</string>
+    <string name="action_add_manage_device">➕ เพิ่ม/จัดการอุปกรณ์</string>
+    <string name="device_list_long_press_hint">กดค้างเพื่อเปลี่ยนชื่อหรือลบ</string>
+    <string name="device_name_hint">ชื่ออุปกรณ์</string>
+    <string name="device_unknown">อุปกรณ์ที่ไม่รู้จัก</string>
+    <string name="dlg_device_enable_spp">เปิดใช้ SPP (ช่องทาง Helper)</string>
+    <string name="dlg_device_enable_spp_desc">รองรับการป้อนข้อความโดยตรงและทัชแพดที่ลื่นขึ้น แนะนำให้ปิดเมื่อใช้กับอุปกรณ์ HID ล้วน (เช่น กล่องทีวี)</string>
+    <string name="dlg_device_enable_ptp">เปิดใช้ทัชแพดความแม่นยำสูง (PTP)</string>
+    <string name="dlg_device_enable_ptp_desc">เฉพาะ Linux (ต้องเปิด SPP) ใช้แทนเมาส์ และต้องจับคู่ใหม่หลังเปลี่ยนค่า</string>
+    <string name="status_scanning">กำลังค้นหา…</string>
+    <string name="status_pairing">กำลังจับคู่…</string>
+    <string name="status_pairing_pin">กำลังจับคู่: ยืนยัน PIN ในข้อความแจ้งของระบบ…</string>
+    <string name="toast_bt_not_supported">อุปกรณ์นี้ไม่รองรับ Bluetooth</string>
+    <string name="toast_bt_permission_missing">ไม่มีสิทธิ์ Bluetooth เปิดใช้งานในการตั้งค่า</string>
+    <string name="toast_no_paired_devices">ไม่มีอุปกรณ์ที่จับคู่แล้วให้เชื่อมต่อ</string>
+    <string name="toast_pairing_in_progress">กำลังจับคู่ โปรดรอ…</string>
+    <string name="toast_pairing_with">กำลังจับคู่: %1$s…</string>
+    <string name="toast_cannot_start_pairing">เริ่มการจับคู่ไม่ได้ โปรดลองอีกครั้ง</string>
+    <string name="toast_pairing_failed_reason">จับคู่ล้มเหลว: %1$s</string>
+    <string name="toast_register_events_failed">ลงทะเบียนเหตุการณ์ Bluetooth ล้มเหลว: %1$s</string>
+    <string name="toast_enable_bluetooth_first">โปรดเปิด Bluetooth ก่อน</string>
+    <string name="toast_scan_permission_missing">ไม่มีสิทธิ์ค้นหา</string>
+    <string name="toast_no_new_devices">ไม่พบอุปกรณ์ใหม่</string>
+    <string name="toast_pairing_success">จับคู่สำเร็จ: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">การจับคู่ล้มเหลวหรือถูกยกเลิก โปรดลองอีกครั้ง</string>
+    <string name="toast_scan_failed">เริ่มสแกน Bluetooth ไม่ได้ โปรดตรวจสอบ Bluetooth และสิทธิ์แล้วลองใหม่</string>
+    <string name="select_device_prompt">📱 เลือกอุปกรณ์ที่จับคู่แล้ว…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">SPP ถูกปิดสำหรับอุปกรณ์นี้ โปรดเปิดในการตั้งค่าอุปกรณ์</string>
+    <string name="toast_connect_device_first">โปรดเชื่อมต่ออุปกรณ์ Bluetooth ก่อน</string>
+    <string name="status_spp_connected">เชื่อมต่อ SPP แล้ว (พร้อมป้อนข้อความ)</string>
+    <string name="spp_switch_connecting">กำลังเชื่อมต่อ SPP; ใช้ %1$s แตะเพื่อยกเลิก</string>
+    <string name="spp_switch_label_connecting">SPP\nเชื่อมต่อ</string>
+    <string name="spp_switch_label_retrying">SPP\nลองใหม่</string>
+    <string name="spp_switch_retrying">กำลังเชื่อมต่อ SPP อีกครั้ง; ใช้ %1$s แตะเพื่อยกเลิก</string>
+    <string name="spp_switch_failed">SPP ใช้งานไม่ได้; ใช้ %1$s แตะเพื่อลองใหม่</string>
+    <string name="spp_switch_incompatible">เวอร์ชันตัวรับ SPP ไม่รองรับ; ใช้ %1$s อัปเดต Helper บนคอมพิวเตอร์ แล้วแตะเพื่อลองใหม่</string>
+    <string name="toast_spp_incompatible_peer">เวอร์ชัน Helper ไม่รองรับ โปรดอัปเดต Helper บนคอมพิวเตอร์</string>
+    <string name="status_spp_disconnected">ตัดการเชื่อมต่อ SPP แล้ว</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">ต้องมีสิทธิ์อุปกรณ์ใกล้เคียง</string>
+    <string name="dlg_nearby_perm_msg">แอปนี้ต้องการสิทธิ์ \"อุปกรณ์ใกล้เคียง / Bluetooth\" เพื่อทำงาน\nโปรดเปิดใช้งานด้วยตนเองในการตั้งค่าระบบ</string>
+    <string name="dlg_no_bt_perm_msg">หากไม่มีสิทธิ์ Bluetooth แอปจะไม่สามารถเชื่อมต่อและควบคุมอุปกรณ์ได้ โปรดอนุญาตสิทธิ์</string>
+    <string name="dlg_edit_delete_title">แก้ไขหรือลบอุปกรณ์</string>
+    <string name="toast_ptp_changed">เปลี่ยนการตั้งค่า PTP แล้ว โปรดเชื่อมต่ออุปกรณ์นี้ใหม่ และลบออกแล้วจับคู่ใหม่บน PC จึงจะมีผล</string>
+    <string name="dlg_exit_title">ออกจาก BTyPort?</string>
+    <string name="dlg_exit_msg">ตัดการเชื่อมต่อ Bluetooth และปิด BTyPort หรือไม่?</string>
+    <string name="dlg_conn_error_title">ปัญหาการเชื่อมต่อ</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">กำลังเชื่อมต่อ</string>
+    <string name="state_disconnecting">กำลังตัดการเชื่อมต่อ</string>
+    <string name="msg_bt_stuck">Bluetooth ค้างอยู่ในสถานะ %1$s นานเกินไป โปรดปิดแล้วเปิด Bluetooth ของโทรศัพท์ใหม่ แล้วเชื่อมต่ออีกครั้ง</string>
+    <string name="msg_bt_no_response">บริการ Bluetooth ไม่ตอบสนอง โปรดปิดแล้วเปิด Bluetooth ในการตั้งค่าระบบใหม่ แล้วเชื่อมต่ออีกครั้ง</string>
+    <string name="msg_ptp_reconnect_stopped">การเชื่อมต่อ PTP ล้มเหลวหลายครั้ง จึงหยุดการเชื่อมต่อใหม่อัตโนมัติ ปิด PTP ลบการจับคู่เดิมบนอุปกรณ์ทั้งสอง แล้วจับคู่ใหม่</string>
+    <string name="toast_dirty_restart">เซสชันก่อนหน้าไม่ได้ปิดตามปกติ หากเชื่อมต่อไม่ได้ ให้ปิดแล้วเปิด Bluetooth อีกครั้งในการตั้งค่าระบบ</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">การเชื่อมต่อ Bluetooth</string>
+    <string name="notif_connected">เชื่อมต่อแล้ว: %1$s</string>
+    <string name="notif_waiting">กำลังรอการเชื่อมต่อ…</string>
+    <string name="notif_connection_error">⚠️ ปัญหาการเชื่อมต่อ เปิดแอปเพื่อตรวจสอบ</string>
+
+    <!-- Settings -->
+    <string name="title_settings">การตั้งค่า</string>
+    <string name="settings_version_format">เวอร์ชัน: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">โหมดป้อนข้อมูล</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">สำหรับ Linux + IBus ส่งผ่าน `Ctrl+Shift+U` + รหัส Unicode ฐานสิบหก + Enter ไม่ต้องตั้งค่าเพิ่มบน PC แต่ใช้ได้เฉพาะในช่องที่ IBus จัดการเท่านั้น</string>
+    <string name="inputmode_title_unicode_dec">Unicode ฐานสิบ (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">ใช้ได้ในตัวควบคุม Rich Edit เช่น Word / Outlook / Project ส่ง `Alt + รหัส Unicode ฐานสิบ` โดยตรง และพิมพ์อิโมจิได้ (เช่น 🎉) ไม่รองรับในตัวควบคุม Edit ทั่วไปหรือช่องป้อนในเบราว์เซอร์</string>
+    <string name="settings_input_mode_hint_configured">ทำเครื่องหมายโหมดที่คุณใช้บ่อย แตะชื่อโหมดบนหน้าจอหลักเพื่อสลับระหว่างโหมดที่ทำเครื่องหมายไว้</string>
+    <string name="settings_input_mode_hint_default">เปิดใช้ \"%1$s\" เป็นค่าเริ่มต้นตามภาษาของโทรศัพท์</string>
+    <string name="settings_input_mode_footer">SPP (ผ่าน Helper) สลับได้จากด้านบนของหน้าจอหลัก ไม่ได้เลือกที่นี่</string>
+    <string name="settings_section_connection">การเชื่อมต่อ</string>
+    <string name="settings_keep_connection">คงการเชื่อมต่อในเบื้องหลัง</string>
+    <string name="settings_keep_connection_hint">ไม่ตัดการเชื่อมต่อเมื่อไม่มีการใช้งานในเบื้องหลัง การออกหรือปัดแอปออกจากรายการล่าสุดยังคงตัดการเชื่อมต่อ และระบบประหยัดพลังงานอาจขัดจังหวะการเชื่อมต่อ</string>
+    <string name="settings_section_language">ภาษา (Language)</string>
+    <string name="settings_language_hint">เลือกภาษาที่แสดงของแอป มีผลทันที</string>
+    <string name="settings_language_system">ตามระบบ</string>
+    <string name="settings_section_about">เกี่ยวกับ</string>
+    <string name="settings_sponsor_action">สนับสนุน (Ko-fi)</string>
+    <string name="toast_no_browser">ไม่พบเบราว์เซอร์สำหรับเปิด %1$s</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">ปุ่มทิศทาง</string>
+    <string name="joystick_pointer">ตัวชี้</string>
+    <string name="joystick_pointer_unavailable">ทิศทางเท่านั้น</string>
+    <string name="joystick_pointer_requires_mouse">โหมดตัวชี้ต้องเชื่อมต่อเมาส์ HID หรือ SPP โปรดใช้ทัชแพดในโหมด PTP แบบเนทีฟ</string>
+    <string name="keyboard_toggle_help">เปิดแป้นพิมพ์ กดค้างเพื่อล้างประวัติการป้อนข้อมูลในโทรศัพท์</string>
+    <string name="toast_input_history_reset">ล้างประวัติการป้อนข้อมูลในโทรศัพท์แล้ว ป้อนต่อจากตำแหน่งเคอร์เซอร์ปัจจุบันของคอมพิวเตอร์</string>
+    <string name="toast_text_delivery_failed">ไม่สามารถยืนยันการส่งข้อความได้ หยุดส่งข้อความที่เหลือและปุ่ม Enter แล้ว โปรดตรวจสอบข้อความบนคอมพิวเตอร์ก่อนดำเนินการต่อ</string>
+    <string name="warning_text_blocked_pre_injection">หน้าต่างนี้ปฏิเสธการป้อนข้อความ (เช่น หน้าต่างสิทธิ์ผู้ดูแลระบบ) ยังไม่มีการพิมพ์ข้อความ กรุณากลับไปยังหน้าต่างปกติเพื่อพิมพ์ต่อ</string>
+    <string name="settings_battery_opt_action">อนุญาตการใช้แบตเตอรี่แบบไม่จำกัด</string>
+    <string name="settings_battery_opt_exempted">ยกเว้นการเพิ่มประสิทธิภาพแบตเตอรี่แล้ว</string>
+    <string name="settings_battery_opt_dlg_msg">เพื่อป้องกันไม่ให้โหมดประหยัดพลังงานตัดการเชื่อมต่อ Bluetooth ในเบื้องหลัง ต้องการยกเว้น BTyPort จากการเพิ่มประสิทธิภาพแบตเตอรี่หรือไม่?</string>
+    <string name="warning_text_unsupported_encoding">โหมดการป้อนข้อมูลปัจจุบัน (%1$s) ไม่รองรับบางอักขระในข้อความนี้ ยังไม่มีการส่งข้อมูล โปรดเปลี่ยนโหมดหรือเปิดใช้ SPP</string>
+    <string name="warning_continue_typing">พิมพ์ต่อ</string>
+    <string name="warning_dismiss">ปิด</string>
+    <string name="toast_reopen_keyboard_to_resume">หยุดการป้อนข้อความชั่วคราว แตะปุ่มแป้นพิมพ์เพื่อพิมพ์ต่อ</string>
+</resources>

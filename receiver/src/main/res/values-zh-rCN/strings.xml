@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">BTyPort 接收键盘</string>
+    <string name="setup_title">BTyPort Android 接收端</string>
+    <string name="setup_description">接收白名单内已配对设备发来的 SPP Unicode 文字，并通过当前的 Android 输入框输入。</string>
+    <string name="section_language">语言 (Language)</string>
+    <string name="language_system">跟随系统</string>
+
+    <string name="section_permission">1. 附近设备权限</string>
+    <string name="permission_granted">已授予蓝牙连接权限</string>
+    <string name="permission_missing">尚未授予蓝牙连接权限</string>
+    <string name="action_grant_permission">授予附近设备权限</string>
+    <string name="action_open_app_settings">打开应用权限设置</string>
+    <string name="notification_permission_granted">已允许显示接收状态通知</string>
+    <string name="notification_permission_optional">通知权限为可选；允许后可从通知栏查看状态并停止接收</string>
+    <string name="action_grant_notification_permission">允许接收状态通知</string>
+
+    <string name="section_paired_device">2. 远程输入白名单</string>
+    <string name="paired_device_policy">只有已配对且加入白名单的设备可以输入文字；取消勾选后会撤销输入权限。</string>
+    <string name="paired_device_permission_required">授予附近设备权限后才能确认配对状态</string>
+    <string name="paired_device_count">当前允许 %1$d 台已配对设备输入文字</string>
+    <string name="action_open_bluetooth_settings">打开蓝牙设置</string>
+
+    <string name="section_receiver">3. SPP 接收服务</string>
+    <string name="receiver_stopped">尚未自动监听；请完成配对并选用 BTyPort 接收键盘</string>
+    <string name="receiver_paused">已停止接收；点击「开始接收」后才会恢复</string>
+    <string name="action_start_receiver">开始接收</string>
+    <string name="receiver_starting">正在启动接收服务…</string>
+    <string name="receiver_needs_permission">需要附近设备权限</string>
+    <string name="receiver_needs_bluetooth">蓝牙尚未开启</string>
+    <string name="receiver_needs_paired_device">请先在系统蓝牙设置中完成设备配对</string>
+    <string name="receiver_needs_input_method">请将 BTyPort 接收键盘设为当前键盘</string>
+    <string name="receiver_listening">等待 SPP 连接</string>
+    <string name="receiver_handshaking">正在与 %1$s 进行协议握手…</string>
+    <string name="receiver_connected">已连接：%1$s</string>
+    <string name="receiver_error">接收服务暂时无法使用，将自动重试</string>
+    <string name="receiver_unavailable">此设备不支持蓝牙</string>
+    <string name="connected_device_none">当前连接设备：无</string>
+    <string name="connected_device_handshaking">当前连接设备：%1$s（握手中）</string>
+    <string name="connected_device_connected">当前连接设备：%1$s</string>
+    <string name="peer_trusted_device">受信任的蓝牙设备</string>
+
+    <string name="section_ime">4. 接收键盘设置</string>
+    <string name="ime_status_disabled">接收键盘尚未启用</string>
+    <string name="ime_status_enabled">接收键盘已启用，但不是当前键盘</string>
+    <string name="ime_status_current">接收键盘已启用并设为当前键盘</string>
+    <string name="action_open_ime_settings">打开键盘设置</string>
+    <string name="action_choose_ime">选择 BTyPort 接收键盘</string>
+    <string name="action_switch_ime">切换回其他键盘</string>
+    <string name="ime_headless_hint">BTyPort 接收键盘只显示一条连接状态栏，不提供触控按键。需要换回常用键盘时，请点击页面上方的「切换回其他键盘」。</string>
+    <string name="ime_panel_waiting">BTyPort · 等待 SPP 连接</string>
+    <string name="ime_panel_starting">BTyPort · 正在启动 SPP</string>
+    <string name="ime_panel_connected">BTyPort · 已连接：%1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · 尚未连接，请打开 Receiver 查看</string>
+    <string name="editor_status_none">输入目标：尚未获得焦点</string>
+    <string name="editor_status_ready">输入目标：已准备接收文字</string>
+    <string name="editor_status_sensitive">输入目标：敏感字段，已暂停接收</string>
+
+    <string name="section_test_input">5. SPP 输入测试</string>
+    <string name="test_input_description">先确认上方显示已连接，再让此输入框获得焦点。BTyPort 不会弹出触控按键，收到的 SPP 文字会直接显示在这里。</string>
+    <string name="test_input_hint">远程发来的文字会显示在这里</string>
+    <string name="action_focus_test_input">让测试输入框获得焦点</string>
+    <string name="action_clear_test_input">清除测试文字</string>
+
+    <string name="notification_channel_name">SPP 文字接收</string>
+    <string name="notification_starting">正在启动 SPP 接收端</string>
+    <string name="notification_listening">等待白名单内设备连接</string>
+    <string name="notification_connected">已连接至 %1$s</string>
+    <string name="notification_needs_action">接收端需要处理</string>
+    <string name="action_stop">停止</string>
+
+    <string name="action_manage_allowlist">管理可输入文字的设备</string>
+    <string name="allowlist_empty">尚未允许任何已配对设备；请先完成系统配对，再打开白名单勾选设备</string>
+    <string name="allowlist_unpaired">未配对设备（当前无法连接）</string>
+</resources>

@@ -1,0 +1,11 @@
+<!-- Material Symbols: expand_more。取代 @android:drawable/arrow_down_float (Holo 時代 stock 圖示)。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24"
+    android:tint="@color/ui_text_tertiary">
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M16.59,8.59 12,13.17 7.41,8.59 6,10l6,6 6,-6z" />
+</vector>

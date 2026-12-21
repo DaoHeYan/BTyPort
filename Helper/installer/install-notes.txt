@@ -1,0 +1,6 @@
+﻿BTyPort Helper Installation Notes
+
+■ Sign-in startup
+Checking "Start BTyPort Helper when I sign in" creates a Task Scheduler logon task so
+Helper starts immediately without Windows Startup-folder delay. You can turn this off
+at any time in the Helper main window.

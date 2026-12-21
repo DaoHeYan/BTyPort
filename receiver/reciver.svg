@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="reciver.svg"
+   inkscape:export-filename="reciver.png"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="false"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     inkscape:zoom="1.4142136"
+     inkscape:cx="236.17366"
+     inkscape:cy="252.79067"
+     inkscape:window-width="1920"
+     inkscape:window-height="991"
+     inkscape:window-x="-9"
+     inkscape:window-y="-9"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1"
+     showgrid="true"
+     inkscape:export-bgcolor="#0e78daff"
+     showborder="false"
+     borderlayer="false"
+     inkscape:antialias-rendering="false"
+     inkscape:clip-to-page="true">
+    <inkscape:page
+       x="0"
+       y="0"
+       width="512"
+       height="512"
+       id="page2"
+       margin="0"
+       bleed="0" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="圖層 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <path
+       id="rect22"
+       style="fill:#0e78da;stroke-width:0;paint-order:fill markers stroke;fill-opacity:1"
+       d="M -0.85130384,-1.7411339 H 514.26552 V 512.32692 H -0.85130384 Z" />
+    <g
+       id="g49"
+       transform="translate(9.397362,-10.949747)">
+      <ellipse
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+         id="path24-7"
+         cx="343.23868"
+         cy="280.81332"
+         rx="11.881577"
+         ry="11.648606" />
+      <ellipse
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+         id="path24-4"
+         cx="343.23868"
+         cy="198.33414"
+         rx="11.881577"
+         ry="11.648606" />
+      <ellipse
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+         id="path24-1"
+         cx="139.82446"
+         cy="274.57068"
+         rx="11.881577"
+         ry="11.648606" />
+      <ellipse
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+         id="path24-5"
+         cx="243.22182"
+         cy="196.2128"
+         rx="11.881577"
+         ry="11.648606" />
+      <ellipse
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+         id="path24-6"
+         cx="244.75735"
+         cy="278.92892"
+         rx="11.881577"
+         ry="11.648606" />
+      <ellipse
+         style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+         id="path24"
+         cx="141.60144"
+         cy="196.79599"
+         rx="11.881577"
+         ry="11.648606" />
+    </g>
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:30.2306;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:none;paint-order:fill markers stroke"
+       id="rect23"
+       width="434.83893"
+       height="333.58472"
+       x="38.580536"
+       y="87.207642"
+       ry="110.27386" />
+    <rect
+       style="fill:none;fill-opacity:1;stroke:#ffffff;stroke-width:23.3;stroke-dasharray:none;paint-order:markers fill stroke"
+       id="rect24"
+       width="267"
+       height="6"
+       x="122.5"
+       y="336.15073"
+       ry="3" />
+    <rect
+       style="fill:#ffffff;fill-opacity:1;stroke:#ffffff;stroke-width:0;paint-order:markers fill stroke"
+       id="rect1"
+       width="123.03657"
+       height="61.518253"
+       x="193.89594"
+       y="364.28131"
+       ry="19.445436"
+       rx="0" />
+  </g>
+</svg>

@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">설정</string>
+    <string name="cd_mode_switch">키보드 / 리모컨 모드 전환</string>
+    <string name="cd_key_input_switch">컴퓨터 입력기 전환 (Win+Space)</string>
+    <string name="cd_back">뒤로</string>
+    <string name="cd_tv_power">전원</string>
+    <string name="cd_tv_home">홈</string>
+    <string name="cd_tv_back">뒤로</string>
+    <string name="cd_tv_play_pause">재생 / 일시정지</string>
+    <string name="cd_tv_volume_up">볼륨 올리기</string>
+    <string name="cd_tv_volume_down">볼륨 내리기</string>
+
+    <!-- Common actions -->
+    <string name="action_save">저장</string>
+    <string name="action_delete">삭제</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_exit">종료</string>
+    <string name="action_retry">다시 시도</string>
+    <string name="action_go_settings">설정으로 이동</string>
+    <string name="action_go_bt_settings">블루투스 설정으로 이동</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">연결 안 됨</string>
+    <string name="status_connecting">연결 중</string>
+    <string name="status_switching">전환 중</string>
+    <string name="status_bt_permission_missing">⚠️ 블루투스 권한 없음</string>
+    <string name="touchpad_hint_keyboard">한 손가락 이동 | 두 손가락 스크롤 | 오른쪽 스크롤 | 탭/더블 탭</string>
+    <string name="touchpad_hint_remote">리모컨 터치패드 | 탭하여 확인</string>
+    <string name="toast_bt_permission_required">이 기능을 사용하려면 블루투스 권한이 필요합니다</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">페어링된 기기 (탭하여 연결)</string>
+    <string name="title_available_devices">사용 가능한 기기 (탭하여 페어링)</string>
+    <string name="action_scan_devices">새 기기 검색</string>
+    <string name="action_add_manage_device">➕ 기기 추가/관리</string>
+    <string name="device_list_long_press_hint">길게 눌러 이름 변경·삭제</string>
+    <string name="device_name_hint">기기 이름</string>
+    <string name="device_unknown">알 수 없는 기기</string>
+    <string name="dlg_device_enable_spp">SPP 사용 (Helper 채널)</string>
+    <string name="dlg_device_enable_spp_desc">다국어 텍스트 직접 입력 및 터치패드 가속을 지원합니다. TV 박스 등 순수 HID 기기에서는 끄세요.</string>
+    <string name="dlg_device_enable_ptp">정밀 터치패드 (PTP) 사용</string>
+    <string name="dlg_device_enable_ptp_desc">Linux 전용 (SPP 필요). 마우스를 대체하며 변경 후 다시 페어링해야 합니다.</string>
+    <string name="status_scanning">검색 중…</string>
+    <string name="status_pairing">페어링 중…</string>
+    <string name="status_pairing_pin">페어링 중입니다. 시스템 안내에서 PIN을 확인하세요…</string>
+    <string name="toast_bt_not_supported">이 기기는 블루투스를 지원하지 않습니다</string>
+    <string name="toast_bt_permission_missing">블루투스 권한이 없습니다. 설정에서 켜세요</string>
+    <string name="toast_no_paired_devices">연결할 수 있는 페어링된 기기가 없습니다</string>
+    <string name="toast_pairing_in_progress">페어링이 진행 중입니다. 잠시 기다려 주세요…</string>
+    <string name="toast_pairing_with">페어링 중: %1$s…</string>
+    <string name="toast_cannot_start_pairing">페어링을 시작할 수 없습니다. 다시 시도하세요</string>
+    <string name="toast_pairing_failed_reason">페어링 실패: %1$s</string>
+    <string name="toast_register_events_failed">블루투스 이벤트 등록 실패: %1$s</string>
+    <string name="toast_enable_bluetooth_first">먼저 블루투스를 켜세요</string>
+    <string name="toast_scan_permission_missing">검색 권한이 없습니다</string>
+    <string name="toast_no_new_devices">새 기기를 찾지 못했습니다</string>
+    <string name="toast_pairing_success">페어링 성공: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">페어링에 실패했거나 취소되었습니다. 다시 시도하세요</string>
+    <string name="toast_scan_failed">블루투스 검색을 시작할 수 없습니다. 블루투스와 권한을 확인한 후 다시 시도하세요.</string>
+    <string name="select_device_prompt">📱 페어링된 기기 선택…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">이 기기에서는 SPP가 비활성화되어 있습니다. 기기 설정에서 켜세요</string>
+    <string name="toast_connect_device_first">먼저 블루투스 기기에 연결하세요</string>
+    <string name="status_spp_connected">SPP 연결됨 (텍스트 입력 사용 가능)</string>
+    <string name="spp_switch_connecting">SPP 연결 중; %1$s 사용 중. 탭하여 취소.</string>
+    <string name="spp_switch_label_connecting">SPP\n연결 중</string>
+    <string name="spp_switch_label_retrying">SPP\n재시도</string>
+    <string name="spp_switch_retrying">SPP 재연결 중; %1$s 사용 중. 탭하여 취소.</string>
+    <string name="spp_switch_failed">SPP 사용 불가; %1$s 사용 중. 탭하여 재시도.</string>
+    <string name="spp_switch_incompatible">SPP 수신 측 버전이 호환되지 않음; %1$s 사용 중. 컴퓨터의 Helper를 업데이트한 후 탭하여 재시도.</string>
+    <string name="toast_spp_incompatible_peer">Helper 버전이 호환되지 않습니다. 컴퓨터의 Helper를 업데이트하세요.</string>
+    <string name="status_spp_disconnected">SPP 연결 끊김</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">주변 기기 권한이 필요합니다</string>
+    <string name="dlg_nearby_perm_msg">이 앱은 \'주변 기기 / 블루투스\' 권한이 있어야 작동합니다.\n시스템 설정에서 수동으로 켜세요.</string>
+    <string name="dlg_no_bt_perm_msg">블루투스 권한이 없으면 기기에 연결하고 제어할 수 없습니다. 권한을 허용하세요.</string>
+    <string name="dlg_edit_delete_title">기기 편집 또는 삭제</string>
+    <string name="toast_ptp_changed">PTP 설정이 변경되었습니다. 이 기기를 다시 연결하고, PC에서 페어링을 제거한 뒤 다시 페어링해야 적용됩니다</string>
+    <string name="dlg_exit_title">BTyPort를 종료하시겠습니까?</string>
+    <string name="dlg_exit_msg">블루투스 연결을 끊고 종료하시겠습니까?</string>
+    <string name="dlg_conn_error_title">연결 오류</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">연결 중</string>
+    <string name="state_disconnecting">연결 해제 중</string>
+    <string name="msg_bt_stuck">블루투스가 %1$s 상태로 너무 오래 멈춰 있습니다. 휴대폰의 블루투스를 껐다가 다시 켠 후 재연결하세요.</string>
+    <string name="msg_bt_no_response">블루투스 서비스가 응답하지 않습니다. 시스템 \'블루투스 설정\'에서 블루투스를 껐다가 다시 켠 후 재연결하세요.</string>
+    <string name="msg_ptp_reconnect_stopped">PTP 연결이 반복해서 실패하여 자동 재연결을 중지했습니다. PTP를 끄고 휴대폰과 호스트 양쪽에서 기존 페어링을 삭제한 뒤 다시 페어링하세요.</string>
+    <string name="toast_dirty_restart">이전 세션이 정상적으로 종료되지 않았습니다. 연결되지 않으면 시스템 설정에서 블루투스를 껐다가 다시 켜세요.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">블루투스 연결 상태</string>
+    <string name="notif_connected">연결됨: %1$s</string>
+    <string name="notif_waiting">연결을 기다리는 중…</string>
+    <string name="notif_connection_error">⚠️ 연결 오류. 앱을 열어 확인하세요</string>
+
+    <!-- Settings -->
+    <string name="title_settings">설정</string>
+    <string name="settings_version_format">버전: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">입력 모드</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">Linux + IBus 환경용. `Ctrl+Shift+U` + 16진수 코드포인트 + Enter로 전송합니다. PC 쪽 추가 설정은 필요 없지만 IBus가 처리하는 입력란에서만 작동합니다.</string>
+    <string name="inputmode_title_unicode_dec">Unicode 10진수 (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">Word / Outlook / Project 같은 Rich Edit 컨트롤에서 사용할 수 있습니다. `Alt + 10진수 코드포인트`를 직접 전송하며 이모지(예: 🎉)도 입력할 수 있습니다. 일반 Edit 컨트롤 / 브라우저 입력란에서는 지원되지 않습니다.</string>
+    <string name="settings_input_mode_hint_configured">자주 쓰는 모드를 선택하세요. 메인 화면의 모드 이름을 탭하면 선택한 모드 사이를 순환합니다.</string>
+    <string name="settings_input_mode_hint_default">휴대폰 언어 설정에 따라 \'%1$s\' 모드를 기본으로 사용합니다.</string>
+    <string name="settings_input_mode_footer">SPP(Helper 경유)는 메인 화면 상단의 스위치로 전환하며 여기서 선택하지 않습니다.</string>
+    <string name="settings_section_connection">연결</string>
+    <string name="settings_keep_connection">백그라운드에서 연결 유지</string>
+    <string name="settings_keep_connection_hint">백그라운드에서 사용하지 않아도 자동으로 연결을 끊지 않습니다. 앱을 종료하거나 최근 앱에서 제거하면 연결이 끊어지며, 시스템 절전 기능이 연결을 중단할 수 있습니다.</string>
+    <string name="settings_section_language">언어 (Language)</string>
+    <string name="settings_language_hint">앱 표시 언어를 선택하세요. 즉시 적용됩니다.</string>
+    <string name="settings_language_system">시스템 따름</string>
+    <string name="settings_section_about">정보</string>
+    <string name="settings_sponsor_action">후원하기 (Ko-fi)</string>
+    <string name="toast_no_browser">%1$s 링크를 열 브라우저를 찾을 수 없습니다</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">방향 키</string>
+    <string name="joystick_pointer">포인터</string>
+    <string name="joystick_pointer_unavailable">방향 키 전용</string>
+    <string name="joystick_pointer_requires_mouse">포인터 모드에는 HID 또는 SPP 마우스 연결이 필요합니다. 기본 PTP 모드에서는 터치패드를 사용하세요.</string>
+    <string name="keyboard_toggle_help">키보드 열기; 길게 눌러 휴대폰 입력 기록 지우기</string>
+    <string name="toast_input_history_reset">휴대폰 입력 기록을 지웠습니다. 컴퓨터의 현재 커서 위치에서 입력을 계속하세요.</string>
+    <string name="toast_text_delivery_failed">텍스트 전송을 확인할 수 없습니다. 나머지 텍스트와 Enter 전송을 중단했습니다. 계속하기 전에 컴퓨터의 텍스트를 확인하세요.</string>
+    <string name="warning_text_blocked_pre_injection">이 창은 텍스트 입력을 거부했습니다(예: 관리자 권한 창). 입력된 내용이 없습니다. 일반 창으로 돌아가면 다시 입력할 수 있습니다.</string>
+    <string name="settings_battery_opt_action">배터리 최적화 제외 설정</string>
+    <string name="settings_battery_opt_exempted">배터리 최적화에서 제외됨</string>
+    <string name="settings_battery_opt_dlg_msg">백그라운드 연결 유지 시 시스템 절전으로 블루투스 연결이 끊어지지 않도록 배터리 최적화 제외를 권장합니다. 설정으로 이동할까요?</string>
+    <string name="warning_text_unsupported_encoding">현재 입력 모드(%1$s)에서 지원하지 않는 문자가 포함되어 전송되지 않았습니다. 다른 모드로 바꾸거나 SPP를 켜세요.</string>
+    <string name="warning_continue_typing">계속 입력</string>
+    <string name="warning_dismiss">닫기</string>
+    <string name="toast_reopen_keyboard_to_resume">텍스트 입력이 일시 중지되었습니다. 다시 입력하려면 키보드 버튼을 누르세요.</string>
+</resources>

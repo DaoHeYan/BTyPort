@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Tastiera ricevitore BTyPort</string>
+    <string name="setup_title">Ricevitore Android BTyPort</string>
+    <string name="setup_description">Riceve testo Unicode SPP dai dispositivi associati autorizzati e lo inserisce nel campo di testo attivo di Android.</string>
+    <string name="section_language">Lingua (Language)</string>
+    <string name="language_system">Segui il sistema</string>
+
+    <string name="section_permission">1. Permesso dispositivi nelle vicinanze</string>
+    <string name="permission_granted">Permesso di connessione Bluetooth concesso</string>
+    <string name="permission_missing">Permesso di connessione Bluetooth non ancora concesso</string>
+    <string name="action_grant_permission">Concedi permesso dispositivi nelle vicinanze</string>
+    <string name="action_open_app_settings">Apri impostazioni permessi dell\'app</string>
+    <string name="notification_permission_granted">Notifiche di stato consentite</string>
+    <string name="notification_permission_optional">Il permesso di notifica è facoltativo; attivalo per vedere lo stato e interrompere la ricezione dalla barra delle notifiche</string>
+    <string name="action_grant_notification_permission">Consenti notifiche di stato</string>
+
+    <string name="section_paired_device">2. Elenco consentiti per inserimento remoto</string>
+    <string name="paired_device_policy">Solo i dispositivi associati nell\'elenco consentiti possono inviare testo; deselezionandoli si revoca l\'accesso.</string>
+    <string name="paired_device_permission_required">Concedi il permesso dispositivi nelle vicinanze per verificare i dispositivi associati</string>
+    <string name="paired_device_count">%1$d dispositivo/i associato/i attualmente autorizzato/i a inviare testo</string>
+    <string name="action_open_bluetooth_settings">Apri impostazioni Bluetooth</string>
+
+    <string name="section_receiver">3. Servizio ricevitore SPP</string>
+    <string name="receiver_stopped">Non ancora in ascolto; associa il dispositivo e seleziona la Tastiera ricevitore BTyPort</string>
+    <string name="receiver_paused">Ricezione interrotta; tocca «Avvia ricezione» per riprendere</string>
+    <string name="action_start_receiver">Avvia ricezione</string>
+    <string name="receiver_starting">Avvio del servizio ricevitore…</string>
+    <string name="receiver_needs_permission">Permesso dispositivi nelle vicinanze necessario</string>
+    <string name="receiver_needs_bluetooth">Il Bluetooth è disattivato</string>
+    <string name="receiver_needs_paired_device">Associa prima il dispositivo nelle impostazioni Bluetooth di sistema</string>
+    <string name="receiver_needs_input_method">Imposta la Tastiera ricevitore BTyPort come tastiera corrente</string>
+    <string name="receiver_listening">In attesa di connessione SPP</string>
+    <string name="receiver_handshaking">Handshake con %1$s…</string>
+    <string name="receiver_connected">Connesso: %1$s</string>
+    <string name="receiver_error">Servizio ricevitore temporaneamente non disponibile; nuovo tentativo</string>
+    <string name="receiver_unavailable">Questo dispositivo non supporta il Bluetooth</string>
+    <string name="connected_device_none">Dispositivo connesso: Nessuno</string>
+    <string name="connected_device_handshaking">Dispositivo connesso: %1$s (handshake)</string>
+    <string name="connected_device_connected">Dispositivo connesso: %1$s</string>
+    <string name="peer_trusted_device">Dispositivo Bluetooth attendibile</string>
+
+    <string name="section_ime">4. Configurazione tastiera ricevitore</string>
+    <string name="ime_status_disabled">La tastiera ricevitore non è ancora attivata</string>
+    <string name="ime_status_enabled">La tastiera ricevitore è attivata, ma non è quella corrente</string>
+    <string name="ime_status_current">La tastiera ricevitore è attivata e in uso</string>
+    <string name="action_open_ime_settings">Apri impostazioni tastiera</string>
+    <string name="action_choose_ime">Seleziona Tastiera ricevitore BTyPort</string>
+    <string name="action_switch_ime">Torna a un\'altra tastiera</string>
+    <string name="ime_headless_hint">La Tastiera ricevitore BTyPort mostra solo una barra di stato senza tasti a schermo. Usa «Torna a un\'altra tastiera» in alto per tornare alla tastiera abituale.</string>
+    <string name="ime_panel_waiting">BTyPort · In attesa di SPP</string>
+    <string name="ime_panel_starting">BTyPort · Avvio SPP</string>
+    <string name="ime_panel_connected">BTyPort · Connesso: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · Non connesso — apri Receiver</string>
+    <string name="editor_status_none">Campo di destinazione: Nessun focus</string>
+    <string name="editor_status_ready">Campo di destinazione: Pronto a ricevere testo</string>
+    <string name="editor_status_sensitive">Campo di destinazione: Campo sensibile (ricezione in pausa)</string>
+
+    <string name="section_test_input">5. Test inserimento SPP</string>
+    <string name="test_input_description">Assicurati che sopra compaia Connesso, poi tocca questo campo. BTyPort non aprirà tasti a schermo e il testo SPP ricevuto apparirà direttamente qui.</string>
+    <string name="test_input_hint">Il testo remoto ricevuto apparirà qui</string>
+    <string name="action_focus_test_input">Metti a fuoco il campo di test</string>
+    <string name="action_clear_test_input">Cancella testo di test</string>
+
+    <string name="notification_channel_name">Ricezione testo SPP</string>
+    <string name="notification_starting">Avvio del ricevitore SPP</string>
+    <string name="notification_listening">In attesa di dispositivo autorizzato</string>
+    <string name="notification_connected">Connesso a %1$s</string>
+    <string name="notification_needs_action">Il ricevitore richiede attenzione</string>
+    <string name="action_stop">Interrompi</string>
+
+    <string name="action_manage_allowlist">Gestisci dispositivi autorizzati</string>
+    <string name="allowlist_empty">Nessun dispositivo associato autorizzato; associalo nelle impostazioni di sistema e selezionalo nell\'elenco consentiti</string>
+    <string name="allowlist_unpaired">Dispositivo non associato (non disponibile)</string>
+</resources>

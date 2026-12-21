@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFFFF</color>
+    <color name="start_gradient">#3378FF</color>
+
+    <!-- App-specific tokens。主色與 launcher 的 #0E78DA 科技藍品牌色一致，
+         所有自訂 drawable (bg_status_pill / bg_icon_button / bg_app 等) 都引用這組 token，
+         調這裡就會流到整個畫面。 -->
+    <color name="ui_bg_top">#F4F9FF</color>
+    <color name="ui_bg_bottom">#E1ECFB</color>
+    <color name="ui_surface">#FFFFFF</color>
+    <color name="ui_surface_muted">#EEF4FC</color>
+    <color name="ui_surface_strong">#FFFFFF</color>
+    <color name="ui_joystick_base">#D9E4EF</color>
+    <color name="ui_joystick_thumb">#526B84</color>
+    <color name="ui_text_primary">#16202E</color>
+    <!-- secondary 比 primary 淺一階，建立文字層級（舊版兩者同值，沒有對比） -->
+    <color name="ui_text_secondary">#3C4A5C</color>
+    <color name="ui_text_tertiary">#59677A</color>
+    <!-- accent 與 launcher 科技藍一致；pressed 真的給一個更深色（舊版兩者同值，按下無回饋） -->
+    <color name="ui_accent">#0B74D1</color>
+    <color name="ui_accent_soft">#E8F1FE</color>
+    <color name="ui_remote_bg">#101010</color>
+    <!-- panel 比 bg 亮一階、pad(邊框) 再亮一階：深色卡片靠亮度差表現 elevation，
+         讓 TV 觸控板在近黑底上有清楚的浮起卡片輪廓（對齊主頁白卡片）。 -->
+    <color name="ui_remote_panel">#1F1F1F</color>
+    <color name="ui_remote_pad">#343434</color>
+    <color name="ui_remote_text">#EAF4E7</color>
+    <color name="ui_danger">#C2271F</color>
+
+    <!-- 連線狀態色：給 textStatus 的圓點 + 文字用。都在白底 pill 上可讀。 -->
+    <color name="status_connected">#15793A</color>
+    <color name="status_connecting">#A85B00</color>
+    <color name="status_idle">@color/ui_text_tertiary</color>
+    <color name="status_error">#C62828</color>
+
+    <!-- Material 3 完整 color role（以產品科技藍為基調）。
+         讓 SwitchMaterial / AlertDialog / dropdown 等 Material 元件有現代外觀,
+         而不是只設 colorPrimary 後其他 role 走 library 預設紫色。 -->
+    <color name="md_primary">#0B74D1</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#D3E3FF</color>
+    <color name="md_on_primary_container">#001C3A</color>
+    <color name="md_secondary">#545F71</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#D8E3F8</color>
+    <color name="md_on_secondary_container">#111C2C</color>
+    <color name="md_tertiary">#6C5677</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#F5D9FF</color>
+    <color name="md_on_tertiary_container">#261430</color>
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+    <color name="md_surface">#FDFBFF</color>
+    <color name="md_on_surface">#1A1C1E</color>
+    <color name="md_surface_variant">#DFE2EB</color>
+    <color name="md_on_surface_variant">#43474E</color>
+    <color name="md_outline">#73777F</color>
+    <color name="md_outline_variant">#C3C6CF</color>
+    <color name="md_background">#FDFBFF</color>
+    <color name="md_on_background">#1A1C1E</color>
+    <color name="md_surface_inverse">#2F3033</color>
+    <color name="md_on_surface_inverse">#F1F0F4</color>
+    <color name="md_primary_inverse">#A4C9FF</color>
+    <color name="md_surface_dim">#DAD9DD</color>
+    <color name="md_surface_bright">#FDFBFF</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#F7F5F9</color>
+    <color name="md_surface_container">#F1EFF3</color>
+    <color name="md_surface_container_high">#EBE9ED</color>
+    <color name="md_surface_container_highest">#E5E3E7</color>
+    <!-- Colors still referenced by the current splash screen and legacy styles. -->
+    <color name="black">#FF000000</color>
+    <color name="the_red">#F00</color>
+    <color name="the_clear">#0000</color>
+    <color name="the_black">#000</color>
+    <color name="end_gradient">#000</color>
+    <color name="ui_accent_pressed">#0A5CAB</color>
+</resources>

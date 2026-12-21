@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">設定</string>
+    <string name="cd_mode_switch">キーボード / リモコンモードを切り替え</string>
+    <string name="cd_key_input_switch">PC の入力方式を切り替え (Win+Space)</string>
+    <string name="cd_back">戻る</string>
+    <string name="cd_tv_power">電源</string>
+    <string name="cd_tv_home">ホーム</string>
+    <string name="cd_tv_back">戻る</string>
+    <string name="cd_tv_play_pause">再生 / 一時停止</string>
+    <string name="cd_tv_volume_up">音量を上げる</string>
+    <string name="cd_tv_volume_down">音量を下げる</string>
+
+    <!-- Common actions -->
+    <string name="action_save">保存</string>
+    <string name="action_delete">削除</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_exit">終了</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_go_settings">設定へ移動</string>
+    <string name="action_go_bt_settings">Bluetooth 設定へ移動</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">未接続</string>
+    <string name="status_connecting">接続中</string>
+    <string name="status_switching">切替中</string>
+    <string name="status_bt_permission_missing">⚠️ Bluetooth 権限なし</string>
+    <string name="touchpad_hint_keyboard">1本指で移動 | 2本指でスクロール | 右端でスクロール | タップ/ダブルタップ</string>
+    <string name="touchpad_hint_remote">リモコンタッチパッド | タップで決定</string>
+    <string name="toast_bt_permission_required">この機能を使うには Bluetooth 権限が必要です</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">ペアリング済みデバイス (タップで接続)</string>
+    <string name="title_available_devices">利用可能なデバイス (タップでペアリング)</string>
+    <string name="action_scan_devices">新しいデバイスを検索</string>
+    <string name="action_add_manage_device">➕ デバイスを追加／管理</string>
+    <string name="device_list_long_press_hint">長押しで名前変更・削除</string>
+    <string name="device_name_hint">デバイス名</string>
+    <string name="device_unknown">不明なデバイス</string>
+    <string name="dlg_device_enable_spp">SPP を有効にする（Helper 経由）</string>
+    <string name="dlg_device_enable_spp_desc">日本語などの直接入力とタッチパッド高速化に対応。TV ボックス等の純粋な HID 機器ではオフにしてください。</string>
+    <string name="dlg_device_enable_ptp">高精度タッチパッド (PTP) を有効にする</string>
+    <string name="dlg_device_enable_ptp_desc">Linux 専用（SPP 必須）。マウスを置き換えます。変更後は再ペアリングが必要です。</string>
+    <string name="status_scanning">検索中…</string>
+    <string name="status_pairing">ペアリング中…</string>
+    <string name="status_pairing_pin">ペアリング中です。システムの表示で PIN を確認してください…</string>
+    <string name="toast_bt_not_supported">このデバイスは Bluetooth に対応していません</string>
+    <string name="toast_bt_permission_missing">Bluetooth 権限がありません。設定で有効にしてください</string>
+    <string name="toast_no_paired_devices">接続できるペアリング済みデバイスがありません</string>
+    <string name="toast_pairing_in_progress">ペアリング中です。お待ちください…</string>
+    <string name="toast_pairing_with">ペアリング中: %1$s…</string>
+    <string name="toast_cannot_start_pairing">ペアリングを開始できません。再試行してください</string>
+    <string name="toast_pairing_failed_reason">ペアリングに失敗しました: %1$s</string>
+    <string name="toast_register_events_failed">Bluetooth イベントの登録に失敗しました: %1$s</string>
+    <string name="toast_enable_bluetooth_first">先に Bluetooth をオンにしてください</string>
+    <string name="toast_scan_permission_missing">スキャン権限がありません</string>
+    <string name="toast_no_new_devices">新しいデバイスが見つかりません</string>
+    <string name="toast_pairing_success">ペアリング成功: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">ペアリングに失敗またはキャンセルされました。再試行してください</string>
+    <string name="toast_scan_failed">Bluetooth のスキャンを開始できません。Bluetooth と権限を確認して再試行してください。</string>
+    <string name="select_device_prompt">📱 ペアリング済みデバイスを選択…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">このデバイスでは SPP が無効です。デバイス設定で有効にしてください</string>
+    <string name="toast_connect_device_first">先に Bluetooth デバイスに接続してください</string>
+    <string name="status_spp_connected">SPP 接続済み（テキスト入力が利用可能）</string>
+    <string name="spp_switch_connecting">SPP 接続中。%1$s を使用中。タップでキャンセル。</string>
+    <string name="spp_switch_label_connecting">SPP\n接続中</string>
+    <string name="spp_switch_label_retrying">SPP\n再試行</string>
+    <string name="spp_switch_retrying">SPP 再接続中。%1$s を使用中。タップでキャンセル。</string>
+    <string name="spp_switch_failed">SPP を利用できません。%1$s を使用中。タップで再試行。</string>
+    <string name="spp_switch_incompatible">SPP 受信側のバージョンに互換性がありません。%1$s を使用中。PC の Helper を更新してからタップで再試行。</string>
+    <string name="toast_spp_incompatible_peer">Helper のバージョンに互換性がありません。PC 側の Helper を更新してください。</string>
+    <string name="status_spp_disconnected">SPP 切断</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">付近のデバイスの権限が必要です</string>
+    <string name="dlg_nearby_perm_msg">このアプリは「付近のデバイス / Bluetooth」権限が必要です。\nシステム設定で手動で有効にしてください。</string>
+    <string name="dlg_no_bt_perm_msg">Bluetooth 権限がないとデバイスへの接続・操作ができません。権限を許可してください。</string>
+    <string name="dlg_edit_delete_title">デバイスを編集または削除</string>
+    <string name="toast_ptp_changed">PTP 設定を変更しました。このデバイスを接続し直し、PC 側でペアリングを削除してから再ペアリングすると有効になります</string>
+    <string name="dlg_exit_title">BTyPort を終了しますか？</string>
+    <string name="dlg_exit_msg">Bluetooth 接続を切断して終了しますか？</string>
+    <string name="dlg_conn_error_title">接続エラー</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">接続中</string>
+    <string name="state_disconnecting">切断中</string>
+    <string name="msg_bt_stuck">Bluetooth が%1$sのまま長時間停止しています。スマートフォンの Bluetooth をオフにしてから再度オンにし、接続し直してください。</string>
+    <string name="msg_bt_no_response">Bluetooth サービスが応答しません。システムの「Bluetooth 設定」で Bluetooth をオフにしてから再度オンにし、接続し直してください。</string>
+    <string name="msg_ptp_reconnect_stopped">PTP 接続が繰り返し失敗したため、自動再接続を停止しました。PTP をオフにし、スマートフォンと接続先の両方で以前のペアリングを削除してから、再度ペアリングしてください。</string>
+    <string name="toast_dirty_restart">前回は正常に終了しませんでした。接続できない場合は、システム設定で Bluetooth を一度オフにしてからオンにしてください。</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">Bluetooth 接続ステータス</string>
+    <string name="notif_connected">接続済み: %1$s</string>
+    <string name="notif_waiting">接続を待っています…</string>
+    <string name="notif_connection_error">⚠️ 接続エラー。アプリを開いて確認してください</string>
+
+    <!-- Settings -->
+    <string name="title_settings">設定</string>
+    <string name="settings_version_format">バージョン: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">入力モード</string>
+    <string name="inputmode_title_unicode">Unicode（Linux IBus）</string>
+    <string name="inputmode_desc_unicode">Linux + IBus 環境用。`Ctrl+Shift+U` + 16進コードポイント + Enter で送信。PC 側の追加設定は不要ですが、IBus が処理する入力欄でのみ使えます。</string>
+    <string name="inputmode_title_unicode_dec">Unicode 10進数（Rich Edit）</string>
+    <string name="inputmode_desc_unicode_dec">Word / Outlook / Project などの Rich Edit コントロールで使えます。`Alt + 10進コードポイント` を直接送信し、絵文字（🎉 など）も入力可能。通常の Edit コントロール / ブラウザの入力欄では使えません。</string>
+    <string name="settings_input_mode_hint_configured">よく使うモードにチェックを入れてください。メイン画面のモード名をタップすると、チェックしたモードを順に切り替えます。</string>
+    <string name="settings_input_mode_hint_default">スマートフォンの言語設定に応じて「%1$s」を既定で有効にしています。</string>
+    <string name="settings_input_mode_footer">SPP（Helper 経由）はメイン画面上部のスイッチで切り替え、ここでは選択しません。</string>
+    <string name="settings_section_connection">接続</string>
+    <string name="settings_keep_connection">バックグラウンドで接続を維持</string>
+    <string name="settings_keep_connection_hint">バックグラウンドで操作がない場合も自動切断しません。終了や履歴からの削除では切断されます。システムの省電力機能により接続が中断される場合があります。</string>
+    <string name="settings_section_language">言語 (Language)</string>
+    <string name="settings_language_hint">アプリの表示言語を選択します。すぐに反映されます。</string>
+    <string name="settings_language_system">システムに従う</string>
+    <string name="settings_section_about">アプリについて</string>
+    <string name="settings_sponsor_action">スポンサー (Ko-fi)</string>
+    <string name="toast_no_browser">%1$s を開くブラウザが見つかりません</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">方向キー</string>
+    <string name="joystick_pointer">ポインター</string>
+    <string name="joystick_pointer_unavailable">方向キーのみ</string>
+    <string name="joystick_pointer_requires_mouse">ポインターモードには HID または SPP マウス接続が必要です。ネイティブ PTP モードではタッチパッドを使用してください。</string>
+    <string name="keyboard_toggle_help">キーボードを開く。長押しでスマートフォンの入力履歴を消去</string>
+    <string name="toast_input_history_reset">スマートフォンの入力履歴を消去しました。パソコンの現在のカーソル位置から入力を続けます。</string>
+    <string name="toast_text_delivery_failed">テキストの送信を確認できませんでした。残りのテキストと Enter の送信を停止しました。続行する前にパソコン上のテキストを確認してください。</string>
+    <string name="warning_text_blocked_pre_injection">このウィンドウはテキスト入力を拒否しました（管理者権限ウィンドウなど）。文字は入力されていません。通常のウィンドウに戻ると入力を再開できます。</string>
+    <string name="settings_battery_opt_action">バッテリー最適化を除外（バックグラウンド切断防止）</string>
+    <string name="settings_battery_opt_exempted">バッテリー最適化から除外済み</string>
+    <string name="settings_battery_opt_dlg_msg">バックグラウンドで接続を維持する場合、省電力機能による Bluetooth 切断を防ぐためバッテリー最適化の除外をおすすめします。設定を開きますか？</string>
+    <string name="warning_text_unsupported_encoding">現在の入力モード（%1$s）ではこの文字に対応していないため、何も送信されませんでした。別のモードに切り替えるか SPP を有効にしてください。</string>
+    <string name="warning_continue_typing">入力を再開</string>
+    <string name="warning_dismiss">閉じる</string>
+    <string name="toast_reopen_keyboard_to_resume">テキスト入力は一時停止中です。再開するにはキーボードボタンをタップしてください。</string>
+</resources>

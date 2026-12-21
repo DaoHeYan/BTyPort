@@ -1,0 +1,7 @@
+[InputMethod]
+Name=BTyPort
+Icon=input-keyboard
+Label=BT
+LangCode=
+Addon=btyport
+Configurable=False

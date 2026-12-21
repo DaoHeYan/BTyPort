@@ -1,0 +1,161 @@
+<resources>
+    <string name="app_name" translatable="false">BTyPort</string>
+    <string name="splash_subtitle" translatable="false">Unleash Your PC</string>
+    <string name="settings_copyright" translatable="false">Copyright © 2026 DaoHeYan · GPL-3.0</string>
+    <string name="settings_github_label" translatable="false">GitHub</string>
+    <string name="url_github" translatable="false">https://github.com/DaoHeYan/BTyPort</string>
+    <string name="url_sponsor" translatable="false">https://ko-fi.com/daoheyan</string>
+
+    <!-- Language endonyms (shown the same regardless of current locale) -->
+    <string name="lang_zh_tw" translatable="false">繁體中文</string>
+    <string name="lang_zh_cn" translatable="false">简体中文</string>
+    <string name="lang_en" translatable="false">English</string>
+    <string name="lang_ja" translatable="false">日本語</string>
+    <string name="lang_ko" translatable="false">한국어</string>
+    <string name="lang_es" translatable="false">Español</string>
+    <string name="lang_fr" translatable="false">Français</string>
+    <string name="lang_de" translatable="false">Deutsch</string>
+    <string name="lang_pt" translatable="false">Português</string>
+    <string name="lang_it" translatable="false">Italiano</string>
+    <string name="lang_ru" translatable="false">Русский</string>
+    <string name="lang_vi" translatable="false">Tiếng Việt</string>
+    <string name="lang_th" translatable="false">ไทย</string>
+    <string name="lang_id" translatable="false">Bahasa Indonesia</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_settings">Settings</string>
+    <string name="cd_mode_switch">Switch keyboard / remote mode</string>
+    <string name="cd_key_input_switch">Switch computer input method (Win+Space)</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_tv_power">Power</string>
+    <string name="cd_tv_home">Home</string>
+    <string name="cd_tv_back">Back</string>
+    <string name="cd_tv_play_pause">Play / Pause</string>
+    <string name="cd_tv_volume_up">Volume up</string>
+    <string name="cd_tv_volume_down">Volume down</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Save</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_exit">Exit</string>
+    <string name="action_retry">Try again</string>
+    <string name="action_go_settings">Go to settings</string>
+    <string name="action_go_bt_settings">Go to Bluetooth settings</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">Not connected</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="status_switching">Switching</string>
+    <string name="status_bt_permission_missing">⚠️ No Bluetooth permission</string>
+    <string name="touchpad_hint_keyboard">1-finger move | 2-finger scroll | right-edge scroll | tap / double-tap</string>
+    <string name="touchpad_hint_remote">Remote touchpad | tap to confirm</string>
+    <string name="toast_bt_permission_required">Bluetooth permission is required to use this feature</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">Paired devices (tap to connect)</string>
+    <string name="title_available_devices">Available devices (tap to pair)</string>
+    <string name="action_scan_devices">Scan new devices</string>
+    <string name="action_add_manage_device">➕ Add/manage device</string>
+    <string name="device_list_long_press_hint">Hold a device to rename or delete</string>
+    <string name="device_name_hint">Device name</string>
+    <string name="device_unknown">Unknown device</string>
+    <string name="dlg_device_enable_spp">Enable SPP (Helper channel)</string>
+    <string name="dlg_device_enable_spp_desc">For direct Unicode text input and smoother touchpad. Turn off for pure HID devices (e.g. TV boxes).</string>
+    <string name="dlg_device_enable_ptp">Enable Precision Touchpad (PTP)</string>
+    <string name="dlg_device_enable_ptp_desc">Linux only (requires SPP). Replaces mouse cursor; re-pairing required after changing.</string>
+    <string name="status_scanning">Scanning…</string>
+    <string name="status_pairing">Pairing…</string>
+    <string name="status_pairing_pin">Pairing — confirm the PIN in the system prompt…</string>
+    <string name="toast_bt_not_supported">This device doesn\'t support Bluetooth</string>
+    <string name="toast_bt_permission_missing">Bluetooth permission missing, enable it in Settings</string>
+    <string name="toast_no_paired_devices">No paired devices available to connect</string>
+    <string name="toast_pairing_in_progress">Pairing in progress, please wait…</string>
+    <string name="toast_pairing_with">Pairing: %1$s…</string>
+    <string name="toast_cannot_start_pairing">Can\'t start pairing, please retry</string>
+    <string name="toast_pairing_failed_reason">Pairing failed: %1$s</string>
+    <string name="toast_register_events_failed">Failed to register Bluetooth events: %1$s</string>
+    <string name="toast_enable_bluetooth_first">Please enable Bluetooth first</string>
+    <string name="toast_scan_permission_missing">Scan permission missing</string>
+    <string name="toast_no_new_devices">No new devices found</string>
+    <string name="toast_pairing_success">Paired: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">Pairing failed or cancelled, please retry</string>
+    <string name="toast_scan_failed">Could not start Bluetooth scanning. Check Bluetooth and permissions, then retry.</string>
+    <string name="select_device_prompt">📱 Choose a paired device…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">SPP is disabled for this device, enable it in device settings</string>
+    <string name="toast_connect_device_first">Please connect a Bluetooth device first</string>
+    <string name="status_spp_connected">SPP connected (text input ready)</string>
+    <string name="spp_switch_connecting">SPP connecting; using %1$s. Tap to cancel.</string>
+    <string name="spp_switch_label_connecting">SPP\nWait…</string>
+    <string name="spp_switch_label_retrying">SPP\nRetry…</string>
+    <string name="spp_switch_retrying">SPP reconnecting; using %1$s. Tap to cancel.</string>
+    <string name="spp_switch_failed">SPP unavailable; using %1$s. Tap to retry.</string>
+    <string name="spp_switch_incompatible">SPP receiver version is incompatible; using %1$s. Update the Helper on the computer, then tap to retry.</string>
+    <string name="toast_spp_incompatible_peer">Helper version is incompatible. Please update the computer-side Helper.</string>
+    <string name="status_spp_disconnected">SPP disconnected</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">Nearby devices permission needed</string>
+    <string name="dlg_nearby_perm_msg">This app needs the \"Nearby devices / Bluetooth\" permission to work.\nPlease enable it manually in system settings.</string>
+    <string name="dlg_no_bt_perm_msg">Without Bluetooth permission the app can\'t connect to and control devices. Please allow the permission.</string>
+    <string name="dlg_edit_delete_title">Edit or delete device</string>
+    <string name="toast_ptp_changed">PTP setting changed. Reconnect this device, and remove and re-pair it on the PC for it to take effect.</string>
+    <string name="dlg_exit_title">Exit BTyPort?</string>
+    <string name="dlg_exit_msg">Disconnect Bluetooth and close BTyPort?</string>
+    <string name="dlg_conn_error_title">Connection problem</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">connecting</string>
+    <string name="state_disconnecting">disconnecting</string>
+    <string name="msg_bt_stuck">Bluetooth has been stuck %1$s for too long. Please turn your phone\'s Bluetooth off and on, then reconnect.</string>
+    <string name="msg_bt_no_response">The Bluetooth service isn\'t responding. Please turn Bluetooth off and on in system settings, then reconnect.</string>
+    <string name="msg_ptp_reconnect_stopped">PTP connection failed repeatedly, so automatic reconnect is paused. Turn off PTP, remove the old pairing on both devices, then pair again.</string>
+    <string name="toast_dirty_restart">The previous session did not shut down normally. If connection fails, turn Bluetooth off and on in system settings.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">Bluetooth connection</string>
+    <string name="notif_connected">Connected: %1$s</string>
+    <string name="notif_waiting">Waiting for connection…</string>
+    <string name="notif_connection_error">⚠️ Connection problem, open the app to check</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Settings</string>
+    <string name="settings_version_format">Version: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">Input mode</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">For Linux + IBus. Sends via `Ctrl+Shift+U` + hex codepoint + Enter. No extra PC setup needed, but only works in input fields handled by IBus.</string>
+    <string name="inputmode_title_unicode_dec">Unicode Decimal (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">Works in Rich Edit controls like Word / Outlook / Project. Sends `Alt + decimal codepoint` directly and can input emoji (e.g. 🎉). Not supported in ordinary Edit controls / browser inputs.</string>
+    <string name="settings_input_mode_hint_configured">Check the modes you use often. Tap the mode label on the main screen to cycle through the checked ones.</string>
+    <string name="settings_input_mode_hint_default">Enabled \"%1$s\" by default for your phone locale.</string>
+    <string name="settings_input_mode_footer">SPP (via Helper) is switched at the top of the main screen, not chosen here.</string>
+    <string name="settings_section_connection">Connection</string>
+    <string name="settings_keep_connection">Keep connection in background</string>
+    <string name="settings_keep_connection_hint">Do not disconnect when idle in the background. Exiting or swiping the app away still disconnects; system power saving may interrupt the connection.</string>
+    <string name="settings_section_language">Language</string>
+    <string name="settings_language_hint">Choose the app display language. Takes effect immediately.</string>
+    <string name="settings_language_system">Follow system</string>
+    <string name="settings_section_about">About</string>
+    <string name="settings_sponsor_action">Sponsor (Ko-fi)</string>
+    <string name="toast_no_browser">No browser app found to open %1$s</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">Arrow keys</string>
+    <string name="joystick_pointer">Pointer</string>
+    <string name="joystick_pointer_unavailable">Arrows only</string>
+    <string name="joystick_pointer_requires_mouse">Pointer mode requires a HID or SPP mouse connection. Use the touchpad in native PTP mode.</string>
+    <string name="keyboard_toggle_help">Open keyboard; hold to clear phone input history</string>
+    <string name="toast_input_history_reset">Phone input history cleared. Continue from the current computer cursor.</string>
+    <string name="toast_text_delivery_failed">Text delivery could not be confirmed. Remaining text and Enter were stopped. Check the text on your computer before continuing.</string>
+    <string name="warning_text_blocked_pre_injection">This window rejected text input (for example, an administrator window). Nothing was typed. Move back to a regular window to continue typing.</string>
+    <string name="settings_battery_opt_action">Allow unrestricted battery usage</string>
+    <string name="settings_battery_opt_exempted">Battery optimization exempted</string>
+    <string name="settings_battery_opt_dlg_msg">To prevent Android power saving from interrupting background Bluetooth connections, allow BTyPort to run without battery optimization?</string>
+    <string name="warning_text_unsupported_encoding">Current input mode (%1$s) does not support some characters in this text. Nothing was sent; switch modes or enable SPP.</string>
+    <string name="warning_continue_typing">Resume typing</string>
+    <string name="warning_dismiss">Dismiss</string>
+    <string name="toast_reopen_keyboard_to_resume">Typing is paused. Tap the keyboard button to resume.</string>
+</resources>

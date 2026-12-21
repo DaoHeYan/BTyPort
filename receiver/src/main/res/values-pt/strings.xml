@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Teclado Receptor BTyPort</string>
+    <string name="setup_title">Receptor Android BTyPort</string>
+    <string name="setup_description">Recebe texto Unicode via SPP de dispositivos emparelhados autorizados e o digita no campo de entrada ativo do Android.</string>
+    <string name="section_language">Idioma (Language)</string>
+    <string name="language_system">Seguir o sistema</string>
+
+    <string name="section_permission">1. Permissão de dispositivos próximos</string>
+    <string name="permission_granted">Permissão de conexão Bluetooth concedida</string>
+    <string name="permission_missing">Permissão de conexão Bluetooth ainda não concedida</string>
+    <string name="action_grant_permission">Conceder permissão de dispositivos próximos</string>
+    <string name="action_open_app_settings">Abrir configurações de permissões do aplicativo</string>
+    <string name="notification_permission_granted">Notificações de status permitidas</string>
+    <string name="notification_permission_optional">A permissão de notificação é opcional; ative-a para ver o status e parar a recepção pela barra de notificações</string>
+    <string name="action_grant_notification_permission">Permitir notificações de status</string>
+
+    <string name="section_paired_device">2. Lista de permissão de entrada remota</string>
+    <string name="paired_device_policy">Apenas dispositivos emparelhados na lista de permissão podem enviar texto; desmarcar revoga o acesso de entrada.</string>
+    <string name="paired_device_permission_required">Conceda a permissão de dispositivos próximos para verificar os dispositivos emparelhados</string>
+    <string name="paired_device_count">%1$d dispositivo(s) emparelhado(s) autorizado(s) a enviar texto</string>
+    <string name="action_open_bluetooth_settings">Abrir configurações de Bluetooth</string>
+
+    <string name="section_receiver">3. Serviço receptor SPP</string>
+    <string name="receiver_stopped">Ainda sem escutar; emparelhe o dispositivo e selecione o Teclado Receptor BTyPort</string>
+    <string name="receiver_paused">Recepção parada; toque em \"Iniciar recepção\" para retomar</string>
+    <string name="action_start_receiver">Iniciar recepção</string>
+    <string name="receiver_starting">Iniciando serviço receptor…</string>
+    <string name="receiver_needs_permission">Permissão de dispositivos próximos necessária</string>
+    <string name="receiver_needs_bluetooth">O Bluetooth está desligado</string>
+    <string name="receiver_needs_paired_device">Emparelhe o dispositivo primeiro nas configurações de Bluetooth do sistema</string>
+    <string name="receiver_needs_input_method">Defina o Teclado Receptor BTyPort como teclado atual</string>
+    <string name="receiver_listening">Aguardando conexão SPP</string>
+    <string name="receiver_handshaking">Negociando com %1$s…</string>
+    <string name="receiver_connected">Conectado: %1$s</string>
+    <string name="receiver_error">Serviço receptor temporariamente indisponível; tentando novamente</string>
+    <string name="receiver_unavailable">Este dispositivo não é compatível com Bluetooth</string>
+    <string name="connected_device_none">Dispositivo conectado: Nenhum</string>
+    <string name="connected_device_handshaking">Dispositivo conectado: %1$s (negociando)</string>
+    <string name="connected_device_connected">Dispositivo conectado: %1$s</string>
+    <string name="peer_trusted_device">Dispositivo Bluetooth confiável</string>
+
+    <string name="section_ime">4. Configuração do teclado receptor</string>
+    <string name="ime_status_disabled">O teclado receptor ainda não está ativado</string>
+    <string name="ime_status_enabled">O teclado receptor está ativado, mas não é o teclado atual</string>
+    <string name="ime_status_current">O teclado receptor está ativado e em uso</string>
+    <string name="action_open_ime_settings">Abrir configurações de teclado</string>
+    <string name="action_choose_ime">Selecionar Teclado Receptor BTyPort</string>
+    <string name="action_switch_ime">Voltar para outro teclado</string>
+    <string name="ime_headless_hint">O Teclado Receptor BTyPort mostra apenas uma faixa de status sem teclas na tela. Use \"Voltar para outro teclado\" no topo quando precisar do seu teclado normal.</string>
+    <string name="ime_panel_waiting">BTyPort · Aguardando SPP</string>
+    <string name="ime_panel_starting">BTyPort · Iniciando SPP</string>
+    <string name="ime_panel_connected">BTyPort · Conectado: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · Não conectado — abra o Receiver</string>
+    <string name="editor_status_none">Alvo de entrada: Sem foco</string>
+    <string name="editor_status_ready">Alvo de entrada: Pronto para receber texto</string>
+    <string name="editor_status_sensitive">Alvo de entrada: Campo sensível (recepção pausada)</string>
+
+    <string name="section_test_input">5. Teste de entrada SPP</string>
+    <string name="test_input_description">Confirme que Conectado aparece acima e toque neste campo. O BTyPort não abrirá teclas na tela, e o texto SPP recebido aparecerá diretamente aqui.</string>
+    <string name="test_input_hint">O texto recebido remotamente aparecerá aqui</string>
+    <string name="action_focus_test_input">Focar campo de teste</string>
+    <string name="action_clear_test_input">Limpar texto de teste</string>
+
+    <string name="notification_channel_name">Recepção de texto SPP</string>
+    <string name="notification_starting">Iniciando receptor SPP</string>
+    <string name="notification_listening">Aguardando dispositivo autorizado</string>
+    <string name="notification_connected">Conectado a %1$s</string>
+    <string name="notification_needs_action">O receptor precisa de atenção</string>
+    <string name="action_stop">Parar</string>
+
+    <string name="action_manage_allowlist">Gerenciar dispositivos autorizados</string>
+    <string name="allowlist_empty">Nenhum dispositivo emparelhado autorizado; emparelhe nas configurações do sistema e marque-o na lista de permissão</string>
+    <string name="allowlist_unpaired">Dispositivo não emparelhado (indisponível)</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 觸控板以同色系 surface 分層，而非 1dp 框線；layout elevation 保留觸控區邊界。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/ui_surface_muted" />
+    <corners android:radius="22dp" />
+</shape>

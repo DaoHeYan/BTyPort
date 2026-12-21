@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 快捷鍵（Ctrl+C/V/X/Z）：Material 3 tonal accent chip。
+     用 md_primary_container (#D3E3FF) 填色比舊的 accent_soft (#E8F1FE 近白) 明顯，
+     大圓角(16dp)，文字用 md_on_primary_container，配合淺色／深色背景。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/md_primary_container"/>
+    <corners android:radius="16dp"/>
+</shape>

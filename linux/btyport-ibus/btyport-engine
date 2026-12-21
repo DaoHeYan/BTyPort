@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+# BTyPort IBus 輸入法 engine。
+#
+# 跟 Fcitx5 版對稱：這顆 engine 本身「不轉換任何按鍵」（passthrough → 英文/鍵盤布局），
+# 真正工作是在背景收手機端 Bluetooth SPP 文字、commit 進目前焦點視窗。
+#   - 切到「BTyPort」當作用中輸入法 → PC 鍵盤打英文、手機中文照樣注入、HID 英文不變注音。
+#   - 滑鼠走 Bluetooth HID（與本 engine 無關）。
+#
+# IBus 的 commit 要送到「目前有焦點的 engine instance」，所以用 focus_in/out 追蹤 current。
+import os
+import signal
+import sys
+
+import gi
+
+gi.require_version("IBus", "1.0")
+gi.require_version("GLib", "2.0")
+gi.require_version("Gio", "2.0")
+from gi.repository import Gio, GLib, IBus  # noqa: E402
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from btyport_spp import KEY_ACTION_BACKSPACE, KEY_ACTION_ENTER, SppReceiver  # noqa: E402
+
+IBUS_BUS_NAME = "org.freedesktop.IBus.BTyPort"
+ENGINE_NAME = "btyport"
+DBUS_REQUEST_NAME_ALLOW_REPLACEMENT = 0x1
+DBUS_REQUEST_NAME_REPLACE_EXISTING = 0x2
+DBUS_REQUEST_NAME_DO_NOT_QUEUE = 0x4
+DBUS_REQUEST_NAME_REPLY_PRIMARY_OWNER = 1
+DBUS_REQUEST_NAME_REPLY_IN_QUEUE = 2
+DBUS_REQUEST_NAME_REPLY_EXISTS = 3
+DBUS_REQUEST_NAME_REPLY_ALREADY_OWNER = 4
+REPLACE_RESTORE_DELAY_MS = 150
+SPP_START_RETRY_SECONDS = 5
+# 版本單一來源：build-deb.sh 從這行取值，並 sed 進 btyport.xml 的 <version>。
+VERSION = "1.0.0"
+
+
+class BTyPortEngine(IBus.Engine):
+    __gtype_name__ = "BTyPortEngine"
+
+    # 目前有焦點的 instance；SPP 收到文字就 commit 給它。
+    current = None
+    _client_caps = 0
+
+    def do_process_key_event(self, keyval, keycode, state):
+        # 什麼都不做 → 不吃按鍵，原樣放行給 app（英文/布局）。
+        return False
+
+    def _request_surrounding_text(self):
+        # IBus engines only receive surrounding-text updates and SURROUNDING_TEXT
+        # capability reliably after calling get_surrounding_text() at least once.
+        getter = getattr(self, "get_surrounding_text", None)
+        if callable(getter):
+            try:
+                getter()
+            except Exception as e:
+                print(f"[BTyPort] 請求 surrounding text 失敗: {e}", flush=True)
+
+    def do_set_capabilities(self, caps):
+        self._client_caps = int(caps)
+        parent_fn = getattr(IBus.Engine, "do_set_capabilities", None)
+        if callable(parent_fn):
+            parent_fn(self, caps)
+
+    def do_enable(self):
+        self._request_surrounding_text()
+
+    def do_focus_in(self):
+        BTyPortEngine.current = self
+        self._request_surrounding_text()
+
+    def do_focus_out(self):
+        if BTyPortEngine.current is self:
+            BTyPortEngine.current = None
+
+    def do_disable(self):
+        if BTyPortEngine.current is self:
+            BTyPortEngine.current = None
+
+    def do_destroy(self):
+        # IBus 可能在沒有 focus_out 的情況下銷毀 instance（切換、daemon 重連）。若被銷毀
+        # 的正是 current，沒清掉的話下一筆文字會 commit 到已死 instance。
+        self._client_caps = 0
+        if BTyPortEngine.current is self:
+            BTyPortEngine.current = None
+        # 讓父類正常解構（IBus.Engine 預設行為）。
+        return IBus.Engine.do_destroy(self)
+
+    @classmethod
+    def commit(cls, text):
+        # IBus 限制：commit 必須經由「作用中且有 focus 的 engine 實例」——使用者沒把
+        # BTyPort 切成作用中輸入法時根本沒有實例可用，做不到無條件注入，只能丟棄。
+        # （Fcitx5 版的 addon 可直接對 InputContext commit，不受此限，故兩版行為
+        # 刻意不對稱：fcitx 隨時注入、IBus 需先切到 BTyPort。）
+        eng = cls.current
+        if eng is None:
+            print("[BTyPort] 無焦點 engine，丟棄文字", flush=True)
+            return False
+        # 此 callback 在 GLib 主迴圈（同 SPP fd watch），直接 commit 安全。
+        # 仍包 try：current 理論上已隨 destroy/focus_out 清掉，但若殘留指向已銷毀的
+        # instance，commit_text 會丟 GError——攔下避免拖垮整個 GLib 主迴圈。
+        try:
+            eng.commit_text(IBus.Text.new_from_string(text))
+            return True
+        except Exception as e:
+            print(f"[BTyPort] commit 失敗，丟棄文字: {e}", flush=True)
+            if BTyPortEngine.current is eng:
+                BTyPortEngine.current = None
+            return False
+
+    @classmethod
+    def edit_key(cls, action, count):
+        eng = cls.current
+        if eng is None:
+            print("[BTyPort] 無焦點 engine，丟棄編輯鍵", flush=True)
+            return False
+        try:
+            if action == KEY_ACTION_BACKSPACE:
+                if eng._client_caps & int(IBus.Capabilite.SURROUNDING_TEXT):
+                    eng.delete_surrounding_text(-count, count)
+                else:
+                    for _ in range(count):
+                        eng.forward_key_event(IBus.KEY_BackSpace, 0, 0)
+                        eng.forward_key_event(IBus.KEY_BackSpace, 0, IBus.ModifierType.RELEASE_MASK)
+                return True
+            if action == KEY_ACTION_ENTER:
+                for _ in range(count):
+                    eng.forward_key_event(IBus.KEY_Return, 0, 0)
+                    eng.forward_key_event(IBus.KEY_Return, 0, IBus.ModifierType.RELEASE_MASK)
+                return True
+            return False
+        except Exception as e:
+            print(f"[BTyPort] edit_key 失敗，丟棄編輯鍵: {e}", flush=True)
+            if BTyPortEngine.current is eng:
+                BTyPortEngine.current = None
+            return False
+
+
+def _make_component():
+    component = IBus.Component(
+        name=IBUS_BUS_NAME,
+        description="BTyPort phone text injector",
+        version=VERSION,
+        license="GPL-3.0",
+        author="DaoHeYan <280325641+DaoHeYan@users.noreply.github.com>",
+    )
+    engine = IBus.EngineDesc(
+        name=ENGINE_NAME,
+        longname="BTyPort",
+        description="Inject phone text over Bluetooth SPP",
+        language="en",
+        license="GPL-3.0",
+        author="DaoHeYan <280325641+DaoHeYan@users.noreply.github.com>",
+        icon="input-keyboard",
+        layout="us",
+        version=VERSION,
+    )
+    component.add_engine(engine)
+    return component
+
+
+def _get_global_engine_name(bus):
+    getter = getattr(bus, "get_global_engine", None)
+    if not callable(getter):
+        return False, None
+    try:
+        desc = getter()
+    except Exception as e:
+        print(f"[BTyPort] 查詢目前 global engine 失敗: {e}", flush=True)
+        return False, None
+    if desc is None:
+        return True, None
+    return True, desc.get_name()
+
+
+def main():
+    IBus.init()
+    bus = IBus.Bus()
+    # systemd user service（開機自啟）可能比 ibus-daemon 先起：連不上就以非零碼退出，
+    # 交給 unit 的 Restart=always 隔幾秒重試，直到 daemon 上線。daemon 之後重啟也一樣：
+    # disconnected → quit → systemd 拉起新行程重連，SPP 監聽因此「常駐」。
+    if not bus.is_connected():
+        print("[BTyPort] ibus-daemon 尚未就緒，退出等待重啟", flush=True)
+        sys.exit(1)
+    disconnected = [False]
+    name_lost = [False]
+    stopping = [False]
+    name_lost_sub_id = 0
+    restore_source_id = [None]
+    restore_cancellable = [None]
+    spp_retry_source_id = [None]
+    signal_sources = {}
+    was_global_engine = False
+    acquired_primary = False
+    spp = None
+
+    def on_disconnected(*_):
+        disconnected[0] = True
+        IBus.quit()
+
+    bus.connect("disconnected", on_disconnected)
+
+    conn = bus.get_connection()
+    factory = IBus.Factory.new(conn)
+    factory.add_engine(ENGINE_NAME, BTyPortEngine.__gtype__)
+
+    def _unsubscribe_name_lost():
+        nonlocal name_lost_sub_id
+        if name_lost_sub_id and hasattr(conn, "signal_unsubscribe"):
+            conn.signal_unsubscribe(name_lost_sub_id)
+            name_lost_sub_id = 0
+
+    def _on_global_engine_restored(b, res, user_data):
+        if restore_cancellable[0] is user_data:
+            restore_cancellable[0] = None
+        cancelled = (
+            user_data is not None and getattr(user_data, "is_cancelled", lambda: False)()
+        ) or disconnected[0] or name_lost[0] or stopping[0]
+        try:
+            finish = getattr(b, "set_global_engine_async_finish", None)
+            if callable(finish):
+                finish(res)
+        except Exception as e:
+            if not cancelled:
+                print(f"[BTyPort] 接管後重新啟用 global engine 失敗: {e}", flush=True)
+
+    def _restore_global_engine():
+        restore_source_id[0] = None
+        if disconnected[0] or name_lost[0] or stopping[0] or BTyPortEngine.current is not None:
+            return False
+        ok, current_name = _get_global_engine_name(bus)
+        if not ok or current_name not in (None, ENGINE_NAME):
+            return False
+        setter = getattr(bus, "set_global_engine_async", None)
+        if callable(setter):
+            cancellable = Gio.Cancellable() if hasattr(Gio, "Cancellable") else None
+            restore_cancellable[0] = cancellable
+            setter(ENGINE_NAME, -1, cancellable, _on_global_engine_restored, cancellable)
+        return False
+
+    def _make_signal_handler(sig_num):
+        def _on_signal():
+            signal_sources.pop(sig_num, None)
+            print(f"[BTyPort] 收到訊號 {sig_num}，優雅退出", flush=True)
+            stopping[0] = True
+            IBus.quit()
+            return False
+        return _on_signal
+
+    if "--ibus" in sys.argv:
+        # 由 ibus-daemon 懶啟動或 systemd user unit（帶 --replace）啟動：
+        # 先訂閱 NameLost 再搶 name，消除 request_name 與訂閱之間的漏訊號窗口。
+        replace_mode = "--replace" in sys.argv
+        if replace_mode:
+            ok, current_name = _get_global_engine_name(bus)
+            was_global_engine = ok and current_name == ENGINE_NAME
+        if hasattr(conn, "signal_subscribe"):
+            def on_name_lost(_conn, _sender, _path, _iface, _signal, params, *_extra):
+                lost_name = params.unpack()[0] if hasattr(params, "unpack") else params[0]
+                if lost_name == IBUS_BUS_NAME:
+                    print("[BTyPort] IBus bus name 已被接管（NameLost），優雅退出", flush=True)
+                    name_lost[0] = True
+                    IBus.quit()
+
+            name_lost_sub_id = conn.signal_subscribe(
+                "org.freedesktop.DBus",
+                "org.freedesktop.DBus",
+                "NameLost",
+                "/org/freedesktop/DBus",
+                IBUS_BUS_NAME,
+                Gio.DBusSignalFlags.NONE,
+                on_name_lost,
+                None,
+            )
+
+        # 搶輸（IN_QUEUE/EXISTS）代表已有服務中實例，以 0 退出；
+        # 回傳 0 代表 D-Bus 呼叫失敗（如 ibus-daemon 斷線），以 1 退出讓 systemd 重試。
+        flags = DBUS_REQUEST_NAME_ALLOW_REPLACEMENT | DBUS_REQUEST_NAME_DO_NOT_QUEUE
+        if replace_mode:
+            flags |= DBUS_REQUEST_NAME_REPLACE_EXISTING
+        reply = bus.request_name(IBUS_BUS_NAME, flags)
+        if reply == DBUS_REQUEST_NAME_REPLY_PRIMARY_OWNER:
+            acquired_primary = True
+        elif reply == DBUS_REQUEST_NAME_REPLY_ALREADY_OWNER:
+            pass
+        elif reply in (DBUS_REQUEST_NAME_REPLY_IN_QUEUE, DBUS_REQUEST_NAME_REPLY_EXISTS):
+            _unsubscribe_name_lost()
+            print(f"[BTyPort] 已有 IBus engine 實例執行中（request_name={reply}），結束重複實例", flush=True)
+            sys.exit(0)
+        else:
+            _unsubscribe_name_lost()
+            print(f"[BTyPort] request_name 失敗（request_name={reply}），退出等待重試", flush=True)
+            sys.exit(1)
+    else:
+        # 獨立執行（測試）：自己註冊 component，讓 ibus 認得這顆 engine。
+        bus.register_component(_make_component())
+
+    try:
+        if hasattr(GLib, "unix_signal_add"):
+            for sig in (signal.SIGTERM, signal.SIGINT):
+                signal_sources[sig] = GLib.unix_signal_add(
+                    GLib.PRIORITY_DEFAULT, sig, _make_signal_handler(sig)
+                )
+
+        # 背景啟動 SPP 直收；收到文字或編輯鍵 → 送到焦點 engine。
+        spp = SppReceiver(on_text=BTyPortEngine.commit, on_edit_key=BTyPortEngine.edit_key)
+
+        def _schedule_spp_retry():
+            if spp_retry_source_id[0] is not None or disconnected[0] or name_lost[0] or stopping[0]:
+                return
+            if hasattr(GLib, "timeout_add_seconds"):
+                spp_retry_source_id[0] = GLib.timeout_add_seconds(
+                    SPP_START_RETRY_SECONDS, _retry_spp_start
+                )
+            elif hasattr(GLib, "timeout_add"):
+                spp_retry_source_id[0] = GLib.timeout_add(
+                    SPP_START_RETRY_SECONDS * 1000, _retry_spp_start
+                )
+
+        def _retry_spp_start():
+            spp_retry_source_id[0] = None
+            if disconnected[0] or name_lost[0] or stopping[0]:
+                return False
+            if not spp.start():
+                print("[BTyPort] SPP 啟動重試失敗，稍後再試", flush=True)
+                _schedule_spp_retry()
+            return False
+
+        if not spp.start():
+            print(f"[BTyPort] SPP 啟動失敗，{SPP_START_RETRY_SECONDS} 秒後重試", flush=True)
+            _schedule_spp_retry()
+
+        if not (disconnected[0] or name_lost[0] or stopping[0]):
+            if (
+                was_global_engine
+                and acquired_primary
+                and hasattr(GLib, "timeout_add")
+                and callable(getattr(bus, "set_global_engine_async", None))
+            ):
+                restore_source_id[0] = GLib.timeout_add(
+                    REPLACE_RESTORE_DELAY_MS, _restore_global_engine
+                )
+            print("[BTyPort] IBus engine 就緒（按鍵放行 + 背景文字注入）", flush=True)
+            IBus.main()
+    finally:
+        if spp_retry_source_id[0] is not None and hasattr(GLib, "source_remove"):
+            GLib.source_remove(spp_retry_source_id[0])
+            spp_retry_source_id[0] = None
+        if restore_source_id[0] is not None and hasattr(GLib, "source_remove"):
+            GLib.source_remove(restore_source_id[0])
+            restore_source_id[0] = None
+        if restore_cancellable[0] is not None:
+            restore_cancellable[0].cancel()
+            restore_cancellable[0] = None
+        for sid in list(signal_sources.values()):
+            if hasattr(GLib, "source_remove"):
+                GLib.source_remove(sid)
+        signal_sources.clear()
+        _unsubscribe_name_lost()
+        if spp is not None:
+            spp.stop()
+    if disconnected[0] and not name_lost[0] and not stopping[0]:
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

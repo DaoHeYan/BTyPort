@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">แป้นพิมพ์รับข้อความ BTyPort</string>
+    <string name="setup_title">ตัวรับ BTyPort สำหรับ Android</string>
+    <string name="setup_description">รับข้อความ Unicode ผ่าน SPP จากอุปกรณ์ที่จับคู่แล้วในรายการที่อนุญาต และป้อนลงในช่องข้อความของ Android ที่ใช้งานอยู่</string>
+    <string name="section_language">ภาษา (Language)</string>
+    <string name="language_system">ตามระบบ</string>
+
+    <string name="section_permission">1. สิทธิ์อุปกรณ์ใกล้เคียง</string>
+    <string name="permission_granted">ได้รับสิทธิ์เชื่อมต่อ Bluetooth แล้ว</string>
+    <string name="permission_missing">ยังไม่ได้รับสิทธิ์เชื่อมต่อ Bluetooth</string>
+    <string name="action_grant_permission">อนุญาตสิทธิ์อุปกรณ์ใกล้เคียง</string>
+    <string name="action_open_app_settings">เปิดการตั้งค่าสิทธิ์แอป</string>
+    <string name="notification_permission_granted">อนุญาตการแจ้งเตือนสถานะการรับแล้ว</string>
+    <string name="notification_permission_optional">สิทธิ์การแจ้งเตือนเป็นทางเลือก หากอนุญาตจะดูสถานะและกดหยุดรับจากแถบแจ้งเตือนได้</string>
+    <string name="action_grant_notification_permission">อนุญาตการแจ้งเตือนสถานะ</string>
+
+    <string name="section_paired_device">2. รายการที่อนุญาตให้ป้อนจากระยะไกล</string>
+    <string name="paired_device_policy">เฉพาะอุปกรณ์ที่จับคู่แล้วและอยู่ในรายการที่อนุญาตเท่านั้นที่ส่งข้อความได้ การยกเลิกเครื่องหมายจะเพิกถอนสิทธิ์</string>
+    <string name="paired_device_permission_required">โปรดอนุญาตสิทธิ์อุปกรณ์ใกล้เคียงเพื่อตรวจสอบสถานะการจับคู่</string>
+    <string name="paired_device_count">ขณะนี้อนุญาตให้อุปกรณ์ที่จับคู่แล้ว %1$d เครื่องป้อนข้อความได้</string>
+    <string name="action_open_bluetooth_settings">เปิดการตั้งค่า Bluetooth</string>
+
+    <string name="section_receiver">3. บริการรับข้อมูล SPP</string>
+    <string name="receiver_stopped">ยังไม่ได้รอรับข้อมูล โปรดจับคู่อุปกรณ์และเลือกแป้นพิมพ์รับข้อความ BTyPort</string>
+    <string name="receiver_paused">หยุดการรับแล้ว แตะ \"เริ่มรับข้อมูล\" เพื่อทำงานต่อ</string>
+    <string name="action_start_receiver">เริ่มรับข้อมูล</string>
+    <string name="receiver_starting">กำลังเริ่มบริการรับข้อมูล…</string>
+    <string name="receiver_needs_permission">ต้องมีสิทธิ์อุปกรณ์ใกล้เคียง</string>
+    <string name="receiver_needs_bluetooth">Bluetooth ยังไม่ได้เปิด</string>
+    <string name="receiver_needs_paired_device">โปรดจับคู่อุปกรณ์ในการตั้งค่า Bluetooth ของระบบก่อน</string>
+    <string name="receiver_needs_input_method">โปรดตั้งแป้นพิมพ์รับข้อความ BTyPort เป็นแป้นพิมพ์ปัจจุบัน</string>
+    <string name="receiver_listening">กำลังรอการเชื่อมต่อ SPP</string>
+    <string name="receiver_handshaking">กำลังเชื่อมต่อโปรโตคอลกับ %1$s…</string>
+    <string name="receiver_connected">เชื่อมต่อแล้ว: %1$s</string>
+    <string name="receiver_error">บริการรับข้อมูลไม่พร้อมใช้งานชั่วคราว กำลังลองใหม่</string>
+    <string name="receiver_unavailable">อุปกรณ์นี้ไม่รองรับ Bluetooth</string>
+    <string name="connected_device_none">อุปกรณ์ที่เชื่อมต่อ: ไม่มี</string>
+    <string name="connected_device_handshaking">อุปกรณ์ที่เชื่อมต่อ: %1$s (กำลังเชื่อมต่อ)</string>
+    <string name="connected_device_connected">อุปกรณ์ที่เชื่อมต่อ: %1$s</string>
+    <string name="peer_trusted_device">อุปกรณ์ Bluetooth ที่เชื่อถือได้</string>
+
+    <string name="section_ime">4. ตั้งค่าแป้นพิมพ์รับข้อความ</string>
+    <string name="ime_status_disabled">ยังไม่ได้เปิดใช้งานแป้นพิมพ์รับข้อความ</string>
+    <string name="ime_status_enabled">เปิดใช้งานแป้นพิมพ์รับข้อความแล้ว แต่ไม่ใช่แป้นพิมพ์ปัจจุบัน</string>
+    <string name="ime_status_current">เปิดใช้งานและตั้งเป็นแป้นพิมพ์ปัจจุบันแล้ว</string>
+    <string name="action_open_ime_settings">เปิดการตั้งค่าแป้นพิมพ์</string>
+    <string name="action_choose_ime">เลือกแป้นพิมพ์รับข้อความ BTyPort</string>
+    <string name="action_switch_ime">สลับกลับไปใช้แป้นพิมพ์อื่น</string>
+    <string name="ime_headless_hint">แป้นพิมพ์รับข้อความ BTyPort แสดงเฉพาะแถบสถานะโดยไม่มีปุ่มกดบนหน้าจอ เมื่อต้องการกลับไปใช้แป้นพิมพ์ปกติ ให้กด \"สลับกลับไปใช้แป้นพิมพ์อื่น\" ด้านบน</string>
+    <string name="ime_panel_waiting">BTyPort · รอการเชื่อมต่อ SPP</string>
+    <string name="ime_panel_starting">BTyPort · กำลังเริ่ม SPP</string>
+    <string name="ime_panel_connected">BTyPort · เชื่อมต่อแล้ว: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · ยังไม่เชื่อมต่อ โปรดเปิด Receiver</string>
+    <string name="editor_status_none">ช่องป้อนข้อมูล: ยังไม่ได้โฟกัส</string>
+    <string name="editor_status_ready">ช่องป้อนข้อมูล: พร้อมรับข้อความ</string>
+    <string name="editor_status_sensitive">ช่องป้อนข้อมูล: ช่องข้อมูลละเอียดอ่อน (หยุดรับชั่วคราว)</string>
+
+    <string name="section_test_input">5. ทดสอบการป้อนข้อมูล SPP</string>
+    <string name="test_input_description">ตรวจสอบว่าด้านบนแสดงเชื่อมต่อแล้ว จากนั้นแตะช่องนี้ BTyPort จะไม่แสดงแป้นพิมพ์บนหน้าจอ และข้อความ SPP ที่ได้รับจะปรากฏที่นี่โดยตรง</string>
+    <string name="test_input_hint">ข้อความที่ส่งมาจากระยะไกลจะแสดงที่นี่</string>
+    <string name="action_focus_test_input">โฟกัสช่องทดสอบ</string>
+    <string name="action_clear_test_input">ล้างข้อความทดสอบ</string>
+
+    <string name="notification_channel_name">การรับข้อความ SPP</string>
+    <string name="notification_starting">กำลังเริ่มตัวรับ SPP</string>
+    <string name="notification_listening">รออุปกรณ์ในรายการที่อนุญาตเชื่อมต่อ</string>
+    <string name="notification_connected">เชื่อมต่อกับ %1$s แล้ว</string>
+    <string name="notification_needs_action">ตัวรับต้องการการดำเนินการ</string>
+    <string name="action_stop">หยุด</string>
+
+    <string name="action_manage_allowlist">จัดการอุปกรณ์ที่อนุญาตให้ป้อนข้อความ</string>
+    <string name="allowlist_empty">ยังไม่มีอุปกรณ์ที่อนุญาต โปรดจับคู่ในการตั้งค่าระบบก่อน แล้วเปิดรายการที่อนุญาตเพื่อเลือกอุปกรณ์</string>
+    <string name="allowlist_unpaired">อุปกรณ์ที่ยังไม่ได้จับคู่ (ใช้งานไม่ได้)</string>
+</resources>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">BTyPort 受信キーボード</string>
+    <string name="setup_title">BTyPort Android 受信側</string>
+    <string name="setup_description">許可リスト内のペアリング済みデバイスから SPP Unicode テキストを受信し、現在の Android 入力欄に入力します。</string>
+    <string name="section_language">言語 (Language)</string>
+    <string name="language_system">システムに従う</string>
+
+    <string name="section_permission">1. 付近のデバイスの権限</string>
+    <string name="permission_granted">Bluetooth 接続権限が許可されています</string>
+    <string name="permission_missing">Bluetooth 接続権限がまだ許可されていません</string>
+    <string name="action_grant_permission">付近のデバイスの権限を許可</string>
+    <string name="action_open_app_settings">アプリの権限設定を開く</string>
+    <string name="notification_permission_granted">受信ステータス通知が許可されています</string>
+    <string name="notification_permission_optional">通知権限は任意です。許可すると通知欄から状態確認と受信停止ができます</string>
+    <string name="action_grant_notification_permission">ステータス通知を許可</string>
+
+    <string name="section_paired_device">2. リモート入力の許可リスト</string>
+    <string name="paired_device_policy">ペアリング済みかつ許可リストに登録されたデバイスのみテキストを入力できます。チェックを外すと権限を取り消します。</string>
+    <string name="paired_device_permission_required">ペアリング状態を確認するには付近のデバイスの権限が必要です</string>
+    <string name="paired_device_count">現在 %1$d 台のペアリング済みデバイスに入力を許可しています</string>
+    <string name="action_open_bluetooth_settings">Bluetooth 設定を開く</string>
+
+    <string name="section_receiver">3. SPP 受信サービス</string>
+    <string name="receiver_stopped">待機していません。ペアリングを完了し、BTyPort 受信キーボードを選択してください</string>
+    <string name="receiver_paused">受信を停止しました。「受信を開始」をタップすると再開します</string>
+    <string name="action_start_receiver">受信を開始</string>
+    <string name="receiver_starting">受信サービスを起動しています…</string>
+    <string name="receiver_needs_permission">付近のデバイスの権限が必要です</string>
+    <string name="receiver_needs_bluetooth">Bluetooth がオフです</string>
+    <string name="receiver_needs_paired_device">先にシステムの Bluetooth 設定でペアリングしてください</string>
+    <string name="receiver_needs_input_method">BTyPort 受信キーボードを現在のキーボードに設定してください</string>
+    <string name="receiver_listening">SPP 接続を待機中</string>
+    <string name="receiver_handshaking">%1$s とハンドシェイク中…</string>
+    <string name="receiver_connected">接続済み: %1$s</string>
+    <string name="receiver_error">受信サービスが一時的に利用できません。再試行します</string>
+    <string name="receiver_unavailable">このデバイスは Bluetooth に対応していません</string>
+    <string name="connected_device_none">接続中のデバイス: なし</string>
+    <string name="connected_device_handshaking">接続中のデバイス: %1$s（ハンドシェイク中）</string>
+    <string name="connected_device_connected">接続中のデバイス: %1$s</string>
+    <string name="peer_trusted_device">信頼済み Bluetooth デバイス</string>
+
+    <string name="section_ime">4. 受信キーボード設定</string>
+    <string name="ime_status_disabled">受信キーボードはまだ有効になっていません</string>
+    <string name="ime_status_enabled">受信キーボードは有効ですが、現在選択されていません</string>
+    <string name="ime_status_current">受信キーボードが有効で、現在のキーボードに設定されています</string>
+    <string name="action_open_ime_settings">キーボード設定を開く</string>
+    <string name="action_choose_ime">BTyPort 受信キーボードを選択</string>
+    <string name="action_switch_ime">別のキーボードに戻す</string>
+    <string name="ime_headless_hint">BTyPort 受信キーボードはステータスバーのみを表示し、タッチキーはありません。元のキーボードに戻すにはページ上部の「別のキーボードに戻す」を使ってください。</string>
+    <string name="ime_panel_waiting">BTyPort · SPP 接続待機中</string>
+    <string name="ime_panel_starting">BTyPort · SPP 起動中</string>
+    <string name="ime_panel_connected">BTyPort · 接続済み: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · 未接続。Receiver を開いて確認してください</string>
+    <string name="editor_status_none">入力先: フォーカスなし</string>
+    <string name="editor_status_ready">入力先: テキスト受信準備完了</string>
+    <string name="editor_status_sensitive">入力先: 機密フィールド（受信を一時停止中）</string>
+
+    <string name="section_test_input">5. SPP 入力テスト</string>
+    <string name="test_input_description">上で接続済みになっていることを確認してから、この入力欄をタップしてください。画面キーボードは表示されず、受信したテキストが直接ここに入力されます。</string>
+    <string name="test_input_hint">リモートから送信されたテキストがここに表示されます</string>
+    <string name="action_focus_test_input">テスト入力欄にフォーカス</string>
+    <string name="action_clear_test_input">テスト文字を消去</string>
+
+    <string name="notification_channel_name">SPP テキスト受信</string>
+    <string name="notification_starting">SPP 受信側を起動しています</string>
+    <string name="notification_listening">許可リスト内のデバイス接続を待機中</string>
+    <string name="notification_connected">%1$s に接続中</string>
+    <string name="notification_needs_action">受信側の確認が必要です</string>
+    <string name="action_stop">停止</string>
+
+    <string name="action_manage_allowlist">テキスト入力を許可するデバイスを管理</string>
+    <string name="allowlist_empty">許可されたペアリング済みデバイスがありません。システム設定でペアリングしてから許可リストで選択してください</string>
+    <string name="allowlist_unpaired">未ペアリングのデバイス（現在接続不可）</string>
+</resources>

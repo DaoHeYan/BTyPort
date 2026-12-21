@@ -1,0 +1,4 @@
+﻿Catatan Pemasangan BTyPort Helper
+
+■ Mulai otomatis saat masuk
+Mencentang mulai otomatis akan membuat tugas terjadwal agar Helper langsung berjalan saat masuk ke Windows. Anda dapat menonaktifkannya kapan saja di jendela utama Helper.

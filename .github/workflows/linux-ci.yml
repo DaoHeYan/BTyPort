@@ -1,0 +1,86 @@
+name: Linux Receiver CI
+
+on:
+  push:
+    paths:
+      - "linux/btyport-ibus/**"
+      - "linux/btyport-fcitx/**"
+      - "protocol/fixtures/**"
+      - "protocol/src/**"
+      - ".github/workflows/linux-ci.yml"
+  pull_request:
+    paths:
+      - "linux/btyport-ibus/**"
+      - "linux/btyport-fcitx/**"
+      - "protocol/fixtures/**"
+      - "protocol/src/**"
+      - ".github/workflows/linux-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ibus:
+    name: IBus protocol and GLib integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install IBus test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends python3 python3-gi gir1.2-glib-2.0 dbus-daemon
+      - name: Run portable protocol tests
+        run: |
+          mkdir -p build/ibus-reports
+          /usr/bin/python3 -X utf8 -m unittest discover -s linux/btyport-ibus -p 'test_*.py' -v 2>&1 | tee build/ibus-reports/portable.log
+      - name: Run native GLib integration tests
+        # The suite replaces BlueZ on a private bus and commits only to memory.
+        # Use distro Python so apt's PyGObject bindings are available.
+        run: |
+          dbus-run-session -- /usr/bin/python3 -X utf8 linux/btyport-ibus/integration_glib_test.py 2>&1 | tee build/ibus-reports/glib.log
+      - name: Upload IBus reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-ibus-reports
+          path: build/ibus-reports/*.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+  fcitx:
+    name: Fcitx addon build and integration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Fcitx build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends build-essential cmake pkg-config dbus-daemon libfcitx5core-dev libfcitx5utils-dev
+      - name: Configure full addon and tests
+        run: cmake -S linux/btyport-fcitx -B build/ci-fcitx -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON
+      - name: Build addon and tests
+        run: cmake --build build/ci-fcitx --parallel 2
+      - name: Run protocol and native adapter tests
+        # CTest gives each adapter scenario its own private bus and memory input context.
+        run: ctest --test-dir build/ci-fcitx --output-on-failure --output-junit "$PWD/build/ci-fcitx/test-results.xml"
+      - name: Upload Fcitx reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-fcitx-reports
+          path: |
+            build/ci-fcitx/test-results.xml
+            build/ci-fcitx/Testing/Temporary/*.log
+          if-no-files-found: ignore
+          retention-days: 14

@@ -1,0 +1,6 @@
+# name	wire_hex	ibus_outcome
+bad_checksum_then_ping	AA01001248656C6C6F20E4B8ADE69687F09F99820A5A41AA05000000	reject
+oversize_then_ping	AA014001AA05000000	reject
+truncated_header	AA01	pending
+truncated_payload	AA01000361	pending
+missing_checksum	AA0100026869	pending

@@ -1,0 +1,4 @@
+﻿Notas de instalação do BTyPort Helper
+
+■ Inicialização ao entrar no Windows
+Marcar a opção de início automático cria uma tarefa agendada para iniciar o Helper imediatamente após o login. Você pode desativar isso a qualquer momento na janela principal do Helper.

@@ -1,0 +1,4 @@
+﻿Note di installazione di BTyPort Helper
+
+■ Avvio automatico all'accesso
+Selezionando l'avvio automatico viene creata un'attività pianificata per avviare subito Helper all'accesso a Windows. Puoi disattivare l'opzione in qualsiasi momento dalla finestra principale di Helper.

@@ -1,0 +1,4 @@
+﻿BTyPort Helper – Installationshinweise
+
+■ Automatischer Start bei Anmeldung
+Wenn du den Autostart aktivierst, wird eine geplante Aufgabe erstellt, die Helper direkt nach der Anmeldung ohne Verzögerung startet. Du kannst dies jederzeit im Hauptfenster von Helper ändern.

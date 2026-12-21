@@ -1,0 +1,23 @@
+# BTyPort IBus engine 的 systemd user unit——讓 SPP 監聽「開機就在」。
+#
+# 為什麼需要：IBus component 由 ibus-daemon 依需求 lazy 啟動，使用者第一次切到
+# BTyPort 之前 engine 行程沒跑、SPP profile 沒註冊，手機那段時間連不上。
+# 這個 unit 在登入時就以 --ibus 模式拉起 engine（request_name 佔住
+# org.freedesktop.IBus.BTyPort），daemon 看到 name 已有人持有就不會再 exec 第二份。
+#
+# 啟動順序韌性：engine 比 ibus-daemon 早起時會以非零碼退出，交由 Restart=on-failure
+# 每幾秒重試直到 daemon 上線；daemon 重啟（ibus restart）時隨 disconnected 以非零碼退出，
+# 並帶 --replace 讓 systemd 託管實例接管可能被 ibus-daemon 懶啟動的實例（後者收 NameLost 優雅退出）；
+# 若是純粹搶輸 bus name 的重複實例則以 0 退出不再重啟。
+[Unit]
+Description=BTyPort IBus engine (Bluetooth SPP text injector)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/share/ibus-btyport/btyport-engine --ibus --replace
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

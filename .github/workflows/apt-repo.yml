@@ -1,0 +1,113 @@
+name: Publish APT repo to Pages
+
+# 發佈 release 時自動更新「公開 repo btyport-apt」上的簽章 APT 軟體庫，使用者即可 apt upgrade。
+# 本 repo 私有 → 免費 Pages 不能用在自己身上，所以這裡只負責「抓 deb → 生索引 → 用 GPG
+# secret 簽章」，再把算好的靜態站推到公開 repo 的 gh-pages 由它的 Pages 對外服務。
+# GPG 私鑰只留在本（私有）repo 的 secret，不會進公開 repo。不在 CI 重編 deb，重用 release 資產。
+on:
+  release:
+    types: [published]
+  workflow_dispatch:        # 可手動重跑（例如改了 build-repo.sh 後）
+
+permissions:
+  contents: read            # 讀本 repo 的 release 資產（推送公開 repo 走 PAT，不靠這個）
+
+# 同時間只跑一個，新的取消舊的。
+concurrency:
+  group: apt-repo-publish
+  cancel-in-progress: true
+
+env:
+  PUBLIC_REPO: DaoHeYan/btyport-apt   # 對外服務 Pages 的公開 repo
+  PUBLIC_BRANCH: gh-pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install apt-utils + gnupg
+        run: sudo apt-get update && sudo apt-get install -y apt-utils gnupg
+
+      - name: Download all release .deb assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p debs
+          # 收集所有正式 release 的 deb（含舊版）→ apt 取最高版、保留回滾；排除 draft / pre-release，並用分頁避免超過 30 筆上限後遺失舊 .deb。
+          # 依時間由舊到新排序，確保較新 release 不會被舊版覆蓋；只跳過確實沒有 .deb 資產的 release，網路/5xx 錯誤直接中止。
+          releases_json=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases")
+          release_rows=$(printf '%s\n' "$releases_json" | jq -r '
+            add
+            | map(select(.draft == false and .prerelease == false))
+            | sort_by(.published_at // .created_at)
+            | .[]
+            | "\(.tag_name)\t\([.assets[] | select(.name | endswith(".deb"))] | length)"
+          ')
+          if [ -z "$release_rows" ]; then echo "沒有任何 release"; exit 1; fi
+          while IFS=$'\t' read -r tag deb_count; do
+            [ -n "$tag" ] || continue
+            if [ "${deb_count:-0}" -eq 0 ]; then
+              echo "跳過無 .deb 資產的 release：$tag"
+              continue
+            fi
+            gh release download "$tag" --repo "$GITHUB_REPOSITORY" -p '*.deb' -D debs/ --clobber
+          done <<< "$release_rows"
+          echo "下載到的 deb："; ls -1 debs/
+          test -n "$(ls -A debs/*.deb 2>/dev/null)" || { echo "沒抓到任何 .deb"; exit 1; }
+
+      - name: Build apt repo tree
+        run: bash linux/apt-repo/build-repo.sh debs/ public/
+
+      - name: Import GPG key and sign
+        env:
+          APT_GPG_PRIVATE_KEY: ${{ secrets.APT_GPG_PRIVATE_KEY }}
+          APT_GPG_PASSPHRASE: ${{ secrets.APT_GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APT_GPG_PRIVATE_KEY:-}" ]; then
+            echo "缺少 secret APT_GPG_PRIVATE_KEY，無法簽章"; exit 1
+          fi
+          export GNUPGHOME="$(mktemp -d)"
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          chmod 700 "$GNUPGHOME"
+          printf '%s\n' "$APT_GPG_PRIVATE_KEY" | gpg --batch --import
+          sign_gpg() {
+            if [ -n "${APT_GPG_PASSPHRASE:-}" ]; then
+              printf '%s\n' "$APT_GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 "$@"
+            else
+              gpg --batch --yes "$@"
+            fi
+          }
+          rel=public/dists/stable/Release
+          # InRelease（clearsign，apt 首選）＋ 分離式 Release.gpg（相容舊 apt）。
+          sign_gpg --clearsign -o "${rel%/*}/InRelease" "$rel"
+          sign_gpg -abs -o "${rel%/*}/Release.gpg" "$rel"
+          # 由私鑰匯出公鑰，保證與簽章一致，供使用者 dearmor 成 keyring。
+          gpg --batch --armor --export > public/key.gpg
+
+      - name: Push signed site to public repo
+        env:
+          APT_PUBLISH_TOKEN: ${{ secrets.APT_PUBLISH_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${APT_PUBLISH_TOKEN:-}" ]; then
+            echo "缺少 secret APT_PUBLISH_TOKEN（需對 $PUBLIC_REPO 有 contents:write）"; exit 1
+          fi
+          # .nojekyll：apt repo 有 dists/ 等目錄，避免 GitHub Pages 的 Jekyll 處理。
+          touch public/.nojekyll
+          cd public
+          git init -q
+          git checkout -q -b "$PUBLIC_BRANCH"
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Update apt repo $(date -u +%FT%TZ) [skip ci]"
+          # 站是每次重建（stateless）→ force-push 覆蓋 gh-pages。
+          git push --force \
+            "https://x-access-token:${APT_PUBLISH_TOKEN}@github.com/${PUBLIC_REPO}.git" \
+            "$PUBLIC_BRANCH"
+          echo "已推送到 https://github.com/${PUBLIC_REPO} ($PUBLIC_BRANCH)"

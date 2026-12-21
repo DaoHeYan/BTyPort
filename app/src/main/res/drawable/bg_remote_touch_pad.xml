@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV 遙控觸控板：對齊主頁觸控板的卡片形狀語言（22dp 大圓角）。
+     深色主題用「亮度差」表現 elevation，面板/邊框沿用 remote 深色 token。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/ui_remote_panel" />
+    <stroke android:width="1dp" android:color="@color/ui_remote_pad" />
+    <corners android:radius="22dp" />
+</shape>

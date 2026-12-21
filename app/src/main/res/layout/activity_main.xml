@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@drawable/bg_app">
+
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:background="@drawable/bg_top_bar"
+        android:elevation="3dp"
+        android:layout_alignParentTop="true">
+
+        <!-- Compact bar: 連線狀態 + 控制工具 -->
+        <FrameLayout
+            android:id="@+id/layoutConnectTrigger"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_status_pill"
+            android:contentDescription="@string/select_device_prompt"
+            android:clickable="true"
+            android:focusable="true">
+
+            <Spinner
+                android:id="@+id/buttonConnect"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="invisible"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:id="@+id/textStatus"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="@string/status_idle"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@color/status_idle"
+                app:drawableStartCompat="@drawable/ic_status_dot"
+                android:drawablePadding="8dp"
+                app:drawableTint="@color/status_idle"
+                android:paddingStart="12dp"
+                android:paddingEnd="28dp"
+                android:maxLines="1"
+                android:ellipsize="end"
+                android:clickable="false"
+                android:focusable="false" />
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_gravity="end|center_vertical"
+                android:layout_marginEnd="8dp"
+                android:src="@drawable/ic_expand_more"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/btnSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/ic_settings_gear"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/cd_settings"
+            app:tint="@color/ui_text_secondary"/>
+
+        <ImageButton
+            android:id="@+id/btnModeSwitch"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="2dp"
+            android:src="@drawable/ic_switch_remote"
+            android:background="@drawable/bg_icon_button"
+            android:padding="6dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/cd_mode_switch"
+            app:tint="@color/ui_text_secondary"/>
+
+        <TextView
+            android:id="@+id/btnHidMode"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:minWidth="48dp"
+            android:layout_marginStart="2dp"
+            android:paddingHorizontal="8dp"
+            android:gravity="center"
+            android:background="@drawable/bg_icon_button"
+            android:clickable="true"
+            android:focusable="true"
+            android:text="Big5"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:textColor="@color/ui_text_secondary" />
+
+        <com.google.android.material.switchmaterial.SwitchMaterial
+            android:id="@+id/sppToggleSwitch"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginStart="2dp"
+            android:saveEnabled="false"
+            android:text=""
+            android:minWidth="48dp"
+            android:minHeight="48dp"
+            android:textColor="@color/ui_text_secondary" />
+
+        <ImageButton
+            android:id="@+id/btnKeyboardToggle"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="2dp"
+            android:src="@drawable/ic_keyboard"
+            android:background="@drawable/bg_icon_button"
+            android:padding="7dp"
+            android:scaleType="fitCenter"
+            android:contentDescription="@string/keyboard_toggle_help"
+            app:tint="@color/ui_text_secondary"/>
+    </LinearLayout>
+
+    <io.github.daoheyan.btyport.input.BTyPortInputView
+        android:id="@+id/hiddenInput"
+        android:layout_width="1dp"
+        android:layout_height="1dp"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+
+    <!-- 鍵盤模式介面 -->
+    <LinearLayout
+        android:id="@+id/layoutMainKeyboard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:orientation="vertical"
+        android:visibility="visible">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+            <LinearLayout
+                android:id="@+id/functionKeyContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="8dp">
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- 縮減方向鍵上下留白，保留按鍵尺寸並增加觸控板空間。 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:paddingTop="4dp"
+            android:paddingBottom="4dp"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/arrowKeyContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center">
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/shortcutKeyContainerParent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="8dp">
+            <LinearLayout
+                android:id="@+id/shortcutKeyContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"/>
+        </LinearLayout>
+
+        <View
+            android:id="@+id/touchPad"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_touch_pad"
+            android:elevation="3dp"
+            android:clickable="true"
+            android:focusable="true"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/touchpad_hint_keyboard"
+            android:gravity="center"
+            android:padding="4dp"
+            android:textSize="11sp"
+            android:textColor="@color/ui_text_tertiary"/>
+    </LinearLayout>
+
+    <!-- 遙控器模式介面 -->
+    <LinearLayout
+        android:id="@+id/layoutTVRemote"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:background="@drawable/bg_remote"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include
+            layout="@layout/layout_dpad_buttons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_weight="0" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/touchpad_hint_remote"
+            android:gravity="center"
+            android:padding="2dp"
+            android:textSize="11sp"
+            android:textColor="@color/ui_remote_text"/>
+
+        <View
+            android:id="@+id/tvTouchPad"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_remote_touch_pad"
+            android:clickable="true"
+            android:focusable="true"
+            android:layout_marginHorizontal="12dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="3dp" />
+    </LinearLayout>
+
+    <!-- 懸浮警告橫幅：疊加於上方而不推擠底下的鍵盤／觸控板版面 -->
+    <LinearLayout
+        android:id="@+id/warningBanner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topBar"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginTop="8dp"
+        android:paddingStart="12dp"
+        android:paddingEnd="6dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="8dp"
+        android:background="@drawable/bg_warning_banner"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:elevation="8dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/textWarningMessage"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="@color/md_on_error_container"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnWarningContinue"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:text="@string/warning_continue_typing"
+            android:textColor="@color/md_on_error_container"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnWarningDismiss"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_button"
+            android:contentDescription="@string/warning_dismiss"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@color/md_on_error_container" />
+    </LinearLayout>
+
+</RelativeLayout>

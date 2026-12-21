@@ -1,0 +1,4 @@
+﻿Notas de instalación de BTyPort Helper
+
+■ Inicio automático al iniciar sesión
+Al marcar la opción de inicio automático se crea una tarea programada para iniciar Helper de inmediato al entrar en Windows. Puedes desactivarla en cualquier momento desde la ventana principal de Helper.

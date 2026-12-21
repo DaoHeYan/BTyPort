@@ -1,0 +1,138 @@
+<resources>
+    <!-- Content descriptions -->
+    <string name="cd_settings">Настройки</string>
+    <string name="cd_mode_switch">Переключить режим клавиатуры / пульта</string>
+    <string name="cd_key_input_switch">Переключить язык ввода на ПК (Win+Space)</string>
+    <string name="cd_back">Назад</string>
+    <string name="cd_tv_power">Питание</string>
+    <string name="cd_tv_home">Главный экран</string>
+    <string name="cd_tv_back">Назад</string>
+    <string name="cd_tv_play_pause">Воспроизведение / Пауза</string>
+    <string name="cd_tv_volume_up">Громче</string>
+    <string name="cd_tv_volume_down">Тише</string>
+
+    <!-- Common actions -->
+    <string name="action_save">Сохранить</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_exit">Выйти</string>
+    <string name="action_retry">Повторить</string>
+    <string name="action_go_settings">Перейти в настройки</string>
+    <string name="action_go_bt_settings">Перейти в настройки Bluetooth</string>
+
+    <!-- Main screen -->
+    <string name="status_idle">Не подключено</string>
+    <string name="status_connecting">Подключение</string>
+    <string name="status_switching">Смена</string>
+    <string name="status_bt_permission_missing">⚠️ Нет доступа к BT</string>
+    <string name="touchpad_hint_keyboard">1 палец — курсор | 2 пальца — прокрутка | правый край — прокрутка | касание / двойное</string>
+    <string name="touchpad_hint_remote">Тачпад пульта | коснитесь для подтверждения</string>
+    <string name="toast_bt_permission_required">Для этой функции требуется разрешение Bluetooth</string>
+
+    <!-- Select / pair / manage device -->
+    <string name="title_paired_devices">Сопряжённые устройства (нажмите для подключения)</string>
+    <string name="title_available_devices">Доступные устройства (нажмите для сопряжения)</string>
+    <string name="action_scan_devices">Искать новые устройства</string>
+    <string name="action_add_manage_device">➕ Добавить/управлять устройством</string>
+    <string name="device_list_long_press_hint">Удерживайте для переименования или удаления</string>
+    <string name="device_name_hint">Имя устройства</string>
+    <string name="device_unknown">Неизвестное устройство</string>
+    <string name="dlg_device_enable_spp">Включить SPP (канал Helper)</string>
+    <string name="dlg_device_enable_spp_desc">Прямой ввод текста и плавный тачпад. Отключите для чисто HID-устройств (например, ТВ-приставок).</string>
+    <string name="dlg_device_enable_ptp">Включить высокоточный тачпад (PTP)</string>
+    <string name="dlg_device_enable_ptp_desc">Только для Linux (требуется SPP). Заменяет мышь; после изменения нужно сопрячь заново.</string>
+    <string name="status_scanning">Поиск…</string>
+    <string name="status_pairing">Сопряжение…</string>
+    <string name="status_pairing_pin">Сопряжение: подтвердите PIN в системном запросе…</string>
+    <string name="toast_bt_not_supported">Это устройство не поддерживает Bluetooth</string>
+    <string name="toast_bt_permission_missing">Нет разрешения Bluetooth, включите его в Настройках</string>
+    <string name="toast_no_paired_devices">Нет сопряжённых устройств для подключения</string>
+    <string name="toast_pairing_in_progress">Идёт сопряжение, подождите…</string>
+    <string name="toast_pairing_with">Сопряжение: %1$s…</string>
+    <string name="toast_cannot_start_pairing">Не удалось начать сопряжение, повторите попытку</string>
+    <string name="toast_pairing_failed_reason">Сбой сопряжения: %1$s</string>
+    <string name="toast_register_events_failed">Не удалось зарегистрировать события Bluetooth: %1$s</string>
+    <string name="toast_enable_bluetooth_first">Сначала включите Bluetooth</string>
+    <string name="toast_scan_permission_missing">Нет разрешения на поиск</string>
+    <string name="toast_no_new_devices">Новые устройства не найдены</string>
+    <string name="toast_pairing_success">Сопряжено: %1$s</string>
+    <string name="toast_pairing_failed_cancelled">Сопряжение не удалось или отменено, повторите попытку</string>
+    <string name="toast_scan_failed">Не удалось начать поиск Bluetooth. Проверьте Bluetooth и разрешения, затем повторите.</string>
+    <string name="select_device_prompt">📱 Выберите сопряжённое устройство…</string>
+
+    <!-- Input mode / SPP -->
+    <string name="toast_spp_disabled_device">SPP отключён для этого устройства, включите его в настройках устройства</string>
+    <string name="toast_connect_device_first">Сначала подключите устройство Bluetooth</string>
+    <string name="status_spp_connected">SPP подключён (ввод текста готов)</string>
+    <string name="spp_switch_connecting">Подключение SPP; используется %1$s. Нажмите для отмены.</string>
+    <string name="spp_switch_label_connecting">SPP\nПодкл.…</string>
+    <string name="spp_switch_label_retrying">SPP\nПовтор</string>
+    <string name="spp_switch_retrying">Повторное подключение SPP; используется %1$s. Нажмите для отмены.</string>
+    <string name="spp_switch_failed">SPP недоступен; используется %1$s. Нажмите для повтора.</string>
+    <string name="spp_switch_incompatible">Версия приёмника SPP несовместима; используется %1$s. Обновите Helper на компьютере и нажмите для повтора.</string>
+    <string name="toast_spp_incompatible_peer">Версия Helper несовместима. Обновите Helper на компьютере.</string>
+    <string name="status_spp_disconnected">SPP отключён</string>
+
+    <!-- Dialogs -->
+    <string name="dlg_nearby_perm_title">Требуется разрешение для устройств поблизости</string>
+    <string name="dlg_nearby_perm_msg">Этому приложению нужно разрешение «Устройства поблизости / Bluetooth» для работы.\nВключите его вручную в системных настройках.</string>
+    <string name="dlg_no_bt_perm_msg">Без разрешения Bluetooth приложение не сможет подключаться к устройствам и управлять ими. Предоставьте разрешение.</string>
+    <string name="dlg_edit_delete_title">Изменить или удалить устройство</string>
+    <string name="toast_ptp_changed">Настройка PTP изменена. Переподключите это устройство, а также удалите его на ПК и выполните сопряжение заново, чтобы изменения вступили в силу.</string>
+    <string name="dlg_exit_title">Выйти из BTyPort?</string>
+    <string name="dlg_exit_msg">Отключить Bluetooth и закрыть BTyPort?</string>
+    <string name="dlg_conn_error_title">Проблема подключения</string>
+
+    <!-- Connection problem messages -->
+    <string name="state_connecting">подключения</string>
+    <string name="state_disconnecting">отключения</string>
+    <string name="msg_bt_stuck">Bluetooth слишком долго в состоянии %1$s. Выключите и снова включите Bluetooth на телефоне, затем переподключитесь.</string>
+    <string name="msg_bt_no_response">Служба Bluetooth не отвечает. Выключите и снова включите Bluetooth в системных настройках, затем переподключитесь.</string>
+    <string name="msg_ptp_reconnect_stopped">Подключение PTP неоднократно завершалось неудачей, поэтому автоматическое переподключение приостановлено. Отключите PTP, удалите старое сопряжение на обоих устройствах и выполните сопряжение заново.</string>
+    <string name="toast_dirty_restart">Предыдущий сеанс завершился некорректно. Если подключение не удаётся, выключите и снова включите Bluetooth в настройках системы.</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_bluetooth">Подключение Bluetooth</string>
+    <string name="notif_connected">Подключено: %1$s</string>
+    <string name="notif_waiting">Ожидание подключения…</string>
+    <string name="notif_connection_error">⚠️ Проблема подключения, откройте приложение для проверки</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Настройки</string>
+    <string name="settings_version_format">Версия: %1$s (build %2$d)</string>
+    <string name="settings_section_input_mode">Режим ввода</string>
+    <string name="inputmode_title_unicode">Unicode (Linux IBus)</string>
+    <string name="inputmode_desc_unicode">Для Linux + IBus. Отправляет через `Ctrl+Shift+U` + шестнадцатеричный код + Enter. Дополнительная настройка ПК не нужна, но работает только в полях, обрабатываемых IBus.</string>
+    <string name="inputmode_title_unicode_dec">Десятичный Unicode (Rich Edit)</string>
+    <string name="inputmode_desc_unicode_dec">Работает в элементах Rich Edit, таких как Word / Outlook / Project. Отправляет `Alt + десятичный код` напрямую и позволяет вводить эмодзи (напр. 🎉). Не поддерживается в обычных полях Edit и в браузере.</string>
+    <string name="settings_input_mode_hint_configured">Отметьте часто используемые режимы. Коснитесь названия режима на главном экране, чтобы переключаться между отмеченными.</string>
+    <string name="settings_input_mode_hint_default">«%1$s» включён по умолчанию в соответствии с языком телефона.</string>
+    <string name="settings_input_mode_footer">SPP (через Helper) переключается вверху главного экрана, здесь не выбирается.</string>
+    <string name="settings_section_connection">Подключение</string>
+    <string name="settings_keep_connection">Сохранять подключение в фоне</string>
+    <string name="settings_keep_connection_hint">Не отключаться при бездействии в фоне. Выход или удаление приложения из списка недавних по-прежнему разрывает подключение; системное энергосбережение может его прервать.</string>
+    <string name="settings_section_language">Язык (Language)</string>
+    <string name="settings_language_hint">Выберите язык интерфейса приложения. Применяется сразу.</string>
+    <string name="settings_language_system">Как в системе</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_sponsor_action">Поддержать (Ko-fi)</string>
+    <string name="toast_no_browser">Не найден браузер для открытия %1$s</string>
+
+    <!-- Joystick & text input controls -->
+    <string name="joystick_direction_keys">Стрелки</string>
+    <string name="joystick_pointer">Курсор</string>
+    <string name="joystick_pointer_unavailable">Только стрелки</string>
+    <string name="joystick_pointer_requires_mouse">Режиму указателя нужно подключение мыши HID или SPP. В собственном режиме PTP используйте тачпад.</string>
+    <string name="keyboard_toggle_help">Откройте клавиатуру; удерживайте для очистки истории ввода телефона</string>
+    <string name="toast_input_history_reset">История ввода телефона очищена. Продолжайте с текущей позиции курсора компьютера.</string>
+    <string name="toast_text_delivery_failed">Не удалось подтвердить доставку текста. Отправка оставшегося текста и Enter остановлена. Проверьте текст на компьютере перед продолжением.</string>
+    <string name="warning_text_blocked_pre_injection">Это окно отклонило ввод текста (например, окно с правами администратора). Ничего не введено; вернитесь в обычное окно, чтобы продолжить.</string>
+    <string name="settings_battery_opt_action">Разрешить фоновую работу без ограничений батареи</string>
+    <string name="settings_battery_opt_exempted">Исключено из оптимизации батареи</string>
+    <string name="settings_battery_opt_dlg_msg">Чтобы энергосбережение не разрывало Bluetooth-соединение в фоне, исключить BTyPort из оптимизации батареи?</string>
+    <string name="warning_text_unsupported_encoding">Текущий режим ввода (%1$s) не поддерживает некоторые символы в этом тексте. Ничего не отправлено; смените режим или включите SPP.</string>
+    <string name="warning_continue_typing">Продолжить ввод</string>
+    <string name="warning_dismiss">Закрыть</string>
+    <string name="toast_reopen_keyboard_to_resume">Ввод текста приостановлен. Нажмите кнопку клавиатуры, чтобы продолжить.</string>
+</resources>

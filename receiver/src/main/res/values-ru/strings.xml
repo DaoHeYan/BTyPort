@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ime_name">Клавиатура-приёмник BTyPort</string>
+    <string name="setup_title">Android-приёмник BTyPort</string>
+    <string name="setup_description">Принимает Unicode-текст по SPP от разрешённых сопряжённых устройств и вводит его в активное поле Android.</string>
+    <string name="section_language">Язык (Language)</string>
+    <string name="language_system">Как в системе</string>
+
+    <string name="section_permission">1. Разрешение для устройств поблизости</string>
+    <string name="permission_granted">Разрешение на подключение Bluetooth предоставлено</string>
+    <string name="permission_missing">Разрешение на подключение Bluetooth ещё не предоставлено</string>
+    <string name="action_grant_permission">Предоставить разрешение для устройств поблизости</string>
+    <string name="action_open_app_settings">Открыть настройки разрешений приложения</string>
+    <string name="notification_permission_granted">Уведомления о состоянии приёма разрешены</string>
+    <string name="notification_permission_optional">Разрешение на уведомления необязательно; включите его, чтобы видеть статус и останавливать приём из шторки уведомлений</string>
+    <string name="action_grant_notification_permission">Разрешить уведомления о состоянии</string>
+
+    <string name="section_paired_device">2. Белый список удалённого ввода</string>
+    <string name="paired_device_policy">Вводить текст могут только сопряжённые устройства из белого списка; снятие отметки отзывает доступ.</string>
+    <string name="paired_device_permission_required">Предоставьте разрешение для устройств поблизости, чтобы проверить сопряжённые устройства</string>
+    <string name="paired_device_count">Разрешён ввод текста с сопряжённых устройств: %1$d</string>
+    <string name="action_open_bluetooth_settings">Открыть настройки Bluetooth</string>
+
+    <string name="section_receiver">3. Служба приёма SPP</string>
+    <string name="receiver_stopped">Ожидание не запущено; выполните сопряжение и выберите клавиатуру-приёмник BTyPort</string>
+    <string name="receiver_paused">Приём остановлен; нажмите «Начать приём» для возобновления</string>
+    <string name="action_start_receiver">Начать приём</string>
+    <string name="receiver_starting">Запуск службы приёма…</string>
+    <string name="receiver_needs_permission">Требуется разрешение для устройств поблизости</string>
+    <string name="receiver_needs_bluetooth">Bluetooth выключен</string>
+    <string name="receiver_needs_paired_device">Сначала выполните сопряжение устройства в системных настройках Bluetooth</string>
+    <string name="receiver_needs_input_method">Выберите клавиатуру-приёмник BTyPort как текущую клавиатуру</string>
+    <string name="receiver_listening">Ожидание подключения SPP</string>
+    <string name="receiver_handshaking">Рукопожатие с %1$s…</string>
+    <string name="receiver_connected">Подключено: %1$s</string>
+    <string name="receiver_error">Служба приёма временно недоступна; повторная попытка</string>
+    <string name="receiver_unavailable">Это устройство не поддерживает Bluetooth</string>
+    <string name="connected_device_none">Подключённое устройство: Нет</string>
+    <string name="connected_device_handshaking">Подключённое устройство: %1$s (рукопожатие)</string>
+    <string name="connected_device_connected">Подключённое устройство: %1$s</string>
+    <string name="peer_trusted_device">Доверенное устройство Bluetooth</string>
+
+    <string name="section_ime">4. Настройка клавиатуры-приёмника</string>
+    <string name="ime_status_disabled">Клавиатура-приёмник ещё не включена</string>
+    <string name="ime_status_enabled">Клавиатура-приёмник включена, но не выбрана</string>
+    <string name="ime_status_current">Клавиатура-приёмник включена и используется</string>
+    <string name="action_open_ime_settings">Открыть настройки клавиатуры</string>
+    <string name="action_choose_ime">Выбрать клавиатуру-приёмник BTyPort</string>
+    <string name="action_switch_ime">Вернуться к другой клавиатуре</string>
+    <string name="ime_headless_hint">Клавиатура-приёмник BTyPort показывает только строку состояния без экранных клавиш. Используйте кнопку «Вернуться к другой клавиатуре» вверху, чтобы переключиться обратно.</string>
+    <string name="ime_panel_waiting">BTyPort · Ожидание SPP</string>
+    <string name="ime_panel_starting">BTyPort · Запуск SPP</string>
+    <string name="ime_panel_connected">BTyPort · Подключено: %1$s</string>
+    <string name="ime_panel_needs_action">BTyPort · Нет подключения — откройте Receiver</string>
+    <string name="editor_status_none">Поле ввода: Нет фокуса</string>
+    <string name="editor_status_ready">Поле ввода: Готово к приёму текста</string>
+    <string name="editor_status_sensitive">Поле ввода: Защищённое поле (приём приостановлен)</string>
+
+    <string name="section_test_input">5. Проверка ввода SPP</string>
+    <string name="test_input_description">Убедитесь, что выше указано «Подключено», и коснитесь этого поля. Экранная клавиатура не появится, а полученный текст SPP сразу отобразится здесь.</string>
+    <string name="test_input_hint">Полученный удалённый текст появится здесь</string>
+    <string name="action_focus_test_input">Установить фокус в тестовое поле</string>
+    <string name="action_clear_test_input">Очистить тестовый текст</string>
+
+    <string name="notification_channel_name">Приём текста SPP</string>
+    <string name="notification_starting">Запуск приёмника SPP</string>
+    <string name="notification_listening">Ожидание разрешённого устройства</string>
+    <string name="notification_connected">Подключено к %1$s</string>
+    <string name="notification_needs_action">Приёмник требует внимания</string>
+    <string name="action_stop">Стоп</string>
+
+    <string name="action_manage_allowlist">Управление разрешёнными устройствами</string>
+    <string name="allowlist_empty">Нет разрешённых сопряжённых устройств; выполните сопряжение в системе и отметьте устройство в белом списке</string>
+    <string name="allowlist_unpaired">Несопряжённое устройство (недоступно)</string>
+</resources>

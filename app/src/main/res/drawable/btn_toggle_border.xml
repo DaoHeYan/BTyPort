@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 功能鍵（Esc/Tab/Del/F5/F11/地球鍵）：使用 elevated surface，
+     以同色系填色在深色背景中保有清楚的層次，不依賴細邊框。 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/ui_surface_strong"/>
+    <corners android:radius="16dp"/>
+</shape>

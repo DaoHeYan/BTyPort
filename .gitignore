@@ -1,0 +1,40 @@
+*.iml
+.gradle
+/.kotlin/
+.codex-temp/
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/kotlinc.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# Helper (Windows .NET) 建置暫存與發布輸出
+*.lscache
+Helper/bin/
+Helper/obj/
+Helper/publish/
+Helper/dist/
+Helper.Tests/bin/
+Helper.Tests/obj/
+
+# Local Helper review/planning artifacts (not repository documentation)
+/HELPER_*.md
+
+# Local APK comparison material
+/HIDPB/
+
+# Local untracked review notes under docs/
+/docs/architecture-review-*.md
+/docs/static-audit-*.md
+/docs/manual-tests/
+/todo.md

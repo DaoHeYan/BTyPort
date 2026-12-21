@@ -1,0 +1,4 @@
+﻿Notes d'installation de BTyPort Helper
+
+■ Démarrage automatique
+Cocher le lancement automatique à l'ouverture de session crée une tâche planifiée sans délai de démarrage. Vous pouvez désactiver cette option à tout moment dans la fenêtre principale de Helper.

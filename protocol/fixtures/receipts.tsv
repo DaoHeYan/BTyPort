@@ -1,0 +1,6 @@
+# name	reply_frames	outcome
+wrong_receipts	pong,result_wrong_id,result_short	pending
+success	pong,result_success	true
+failure	result_failure	false
+wrong_before_success	result_wrong_id,result_short,result_success	true
+duplicate_success	result_success,result_success	true
