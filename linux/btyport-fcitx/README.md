@@ -11,7 +11,7 @@ sudo apt install ./btyport-fcitx_*.deb
 fcitx5 -r -d
 ```
 
-For automatic `apt upgrade` updates, configure the APT repository described in [`../apt-repo/README.md`](../apt-repo/README.md).
+For future automatic `apt upgrade` updates (planned; hosted APT repo not yet live), see [`../apt-repo/README.md`](../apt-repo/README.md).
 
 - **Authorization**: The BlueZ profile requires a paired and authorized (`Trusted`) device. Run `bluetoothctl trust <phone-MAC>` once if the desktop prompt does not appear or no agent is running.
 - **GNOME (Wayland)**: Add the following to `~/.config/environment.d/im-fcitx.conf`, then log out and back in (standard Fcitx5 setup on GNOME):

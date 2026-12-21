@@ -5,8 +5,9 @@ name: Publish APT repo to Pages
 # secret 簽章」，再把算好的靜態站推到公開 repo 的 gh-pages 由它的 Pages 對外服務。
 # GPG 私鑰只留在本（私有）repo 的 secret，不會進公開 repo。不在 CI 重編 deb，重用 release 資產。
 on:
-  release:
-    types: [published]
+  # Temporarily disabled until the APT GitHub Pages repo and signing secrets are configured.
+  # release:
+  #   types: [published]
   workflow_dispatch:        # 可手動重跑（例如改了 build-repo.sh 後）
 
 permissions:

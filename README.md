@@ -27,13 +27,13 @@ BTyPort pairs standard Bluetooth HID with **Bluetooth SPP** (RFCOMM):
 - **Zero-Install HID Fallback & Legacy Encodings**
   Works without any host receiver as a standard Bluetooth HID keyboard, mouse, and media/TV remote. For machines where installing software isn't an option, Settings also retains pure-HID encoding modes (`BIG5`, `GBK`, `Shift_JIS`, `EUC-KR`, `UNICODE (IBus)`, and Unicode Decimal).
 - **Cross-Platform Receivers**
-  Native receivers for Windows (single-file installer and portable build), Linux (Fcitx5 C++ addon and IBus Python engine, with an APT repository), and Android (receiver IME service).
+  Native receivers for Windows (single-file installer and portable build), Linux (Fcitx5 C++ addon and IBus Python engine), and Android (receiver IME service).
 - **14 UI Languages**
   The Android app, Android receiver, and Windows Helper support English, 繁體中文, 简体中文, 日本語, 한국어, Español, Français, Deutsch, Português, Italiano, Русский, Tiếng Việt, ไทย, and Bahasa Indonesia.
 
 ## Download
 
-Prebuilt Android APKs (`app` and `receiver`), the Windows Helper installer and portable `.zip`, and Linux `.deb` packages are available on [**GitHub Releases**](../../releases). Debian/Ubuntu users can also install the Linux receivers via the [APT repository](linux/apt-repo/README.md).
+Prebuilt Android APKs (`app` and `receiver`), the Windows Helper installer and portable `.zip`, and Linux `.deb` packages are available on [**GitHub Releases**](../../releases).
 
 ## Modules
 
@@ -41,7 +41,7 @@ Prebuilt Android APKs (`app` and `receiver`), the Windows Helper installer and p
 - **Protocol** (`protocol/`) — Shared Kotlin/JVM SPP wire protocol, capability negotiation, and content policy (used by `:app` and `:receiver`)
 - **Receiver** (`receiver/`) — Android receiver `InputMethodService` + SPP server ([notes](receiver/README.md))
 - **Helper** (`Helper/`) — Windows SPP receiver for Unicode text, smooth/horizontal scroll, touch/pinch injection, and media control ([setup & packaging](Helper/README.md), version **1.0.0**)
-- **Linux Receivers** (`linux/`) — [Fcitx5 C++ addon](linux/btyport-fcitx/README.md), [IBus Python engine](linux/btyport-ibus/README.md), and [APT repository](linux/apt-repo/README.md)
+- **Linux Receivers** (`linux/`) — [Fcitx5 C++ addon](linux/btyport-fcitx/README.md), [IBus Python engine](linux/btyport-ibus/README.md), and [APT repository scripts](linux/apt-repo/README.md) (hosted repo planned)
 
 ## Requirements
 
@@ -109,13 +109,13 @@ Licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0).
 - **純 HID 備援模式與多語系編碼**
   不裝接收端即可當作標準藍牙鍵盤、滑鼠與媒體／電視遙控器；若目標電腦無法安裝軟體，設定中也保留多種純 HID 編碼模式（`BIG5`、`GBK`、`Shift_JIS`、`EUC-KR`、`UNICODE (IBus)`、十進位 Unicode）。
 - **跨平台接收端**
-  提供 Windows Helper（單檔安裝包與免安裝版）、Linux 輸入法接收端（Fcitx5 C++ 附加元件、IBus Python 引擎與 APT 套件庫），以及 Android 接收端輸入法服務。
+  提供 Windows Helper（單檔安裝包與免安裝版）、Linux 輸入法接收端（Fcitx5 C++ 附加元件與 IBus Python 引擎），以及 Android 接收端輸入法服務。
 - **內建 14 種介面語言**
   Android 發送端、Android 接收端與 Windows Helper 皆支援繁體中文、English、简体中文、日本語、한국어、Español、Français、Deutsch、Português、Italiano、Русский、Tiếng Việt、ไทย、Bahasa Indonesia。
 
 ### 下載與安裝
 
-打包好的 Android APK（發送端與接收端）、Windows Helper 安裝包／免安裝版，以及 Linux `.deb` 套件皆可在 [**GitHub Releases**](../../releases) 下載；Debian / Ubuntu 使用者也可透過 [APT 套件庫](linux/apt-repo/README.md) 安裝 Linux 接收端。
+打包好的 Android APK（發送端與接收端）、Windows Helper 安裝包／免安裝版，以及 Linux `.deb` 套件皆可在 [**GitHub Releases**](../../releases) 下載。
 
 ### 專案模組
 
@@ -123,7 +123,7 @@ Licensed under the [GNU General Public License v3.0](LICENSE) (GPL-3.0).
 - **Protocol**（`protocol/`）— `:app` 與 `:receiver` 共用的 Kotlin/JVM SPP 傳輸協定、功能交握與字元過濾規則
 - **Receiver**（`receiver/`）— Android 接收端 `InputMethodService` + SPP server（[說明](receiver/README.md)）
 - **Helper**（`Helper/`）— Windows 端 SPP 接收程式，負責 Unicode 文字、平滑／水平捲動、觸控縮放注入與媒體控制（[安裝與打包說明](Helper/README.md)，目前版本 **1.0.0**）
-- **Linux Receivers**（`linux/`）— [Fcitx5 C++ 附加元件](linux/btyport-fcitx/README.md)、[IBus Python 引擎](linux/btyport-ibus/README.md)與 [APT 套件庫](linux/apt-repo/README.md)
+- **Linux Receivers**（`linux/`）— [Fcitx5 C++ 附加元件](linux/btyport-fcitx/README.md)、[IBus Python 引擎](linux/btyport-ibus/README.md)與 [APT 套件庫腳本](linux/apt-repo/README.md)（公開套件庫規劃中）
 
 ### 系統需求
 

@@ -11,7 +11,7 @@ sudo apt install ./ibus-btyport_*.deb
 ibus restart
 ```
 
-For automatic `apt upgrade` updates, configure the APT repository described in [`../apt-repo/README.md`](../apt-repo/README.md).
+For future automatic `apt upgrade` updates (planned; hosted APT repo not yet live), see [`../apt-repo/README.md`](../apt-repo/README.md).
 
 - **Add input source**: Open GNOME Settings -> Keyboard -> Input Sources -> `+` -> add **BTyPort** (on other desktops, use `ibus-setup`).
 - **Autostart listener**: The package enables a systemd user service (`btyport-ibus.service`) globally so SPP listening starts on future logins without switching to BTyPort first. To start it immediately in the current session, run `systemctl --user start btyport-ibus` (environments without a systemd user session fall back to starting the listener when BTyPort is first selected).

@@ -1,5 +1,7 @@
 # BTyPort APT Repository
 
+> **Status:** Not yet live. For `v1.0.0`, install the `.deb` packages directly from GitHub Releases. The scripts and instructions below are kept for setting up a hosted APT repository later.
+
 Signed APT repository hosted on GitHub Pages for `ibus-btyport` and `btyport-fcitx`. Part of [BTyPort](../../README.md).
 
 ## Architecture
