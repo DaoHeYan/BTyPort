@@ -18,6 +18,7 @@ import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -563,11 +564,13 @@ class SppControllerTest {
         } finally { proceed.countDown() }
     }
 
-    @Test fun socketConnectionAloneDoesNotPublishReadyOrAcceptInput() {
+    @Test fun socketConnectionAloneDoesNotPublishReadyOrAcceptInput() = runBlocking {
         val pending = socket().apply { autoWelcome = false }
         SppController.connect(BluetoothDevice("pending", pending))
         await(pending.helloWritten)
 
+        // Writer can flush HELLO before the connection coroutine runs drainNotifications() after releasing connectLock.
+        withTimeout(5_000) { SppController.connectionState.first { it.phase == SppPhase.HANDSHAKING } }
         assertEquals(SppPhase.HANDSHAKING, SppController.connectionState.value.phase)
         assertFalse(SppController.isConnected())
         assertEquals(0, statuses.count { it })
