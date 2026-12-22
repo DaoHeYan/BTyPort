@@ -6,6 +6,8 @@
 
 Turn your Android phone into a Bluetooth (HID + SPP) keyboard, touchpad, and live text/voice input tool for other devices. Supports Windows, Linux, and Android (including Android TV & Google TV).
 
+https://github.com/user-attachments/assets/f1332d5c-f2d3-43af-9174-1b9c329bbeff
+
 ## Why BTyPort?
 
 Phones already have fast, accurate voice dictation and great touch keyboards. For people who grew up typing on phones, using a phone directly is a much faster and more natural way to enter text on a computer — and when working with AI agents, there's no need to buy a dedicated gadget that's just a microphone with a couple of confirm/cancel buttons. Existing phone-to-PC typing tools, however, usually require a shared Wi-Fi network or make you compose text in a separate box and tap **Send**, which doesn't work offline or on isolated networks. BTyPort skips the network entirely and sends input directly over Bluetooth.
